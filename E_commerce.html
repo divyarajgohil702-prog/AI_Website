@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AURAVAN – Premium Watches | Timeless Elegance, Defined.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <style>
+        :root {
+            --bg-obsidian: #06070a;
+            --bg-navy: #0a1326;
+            --bg-navy-soft: #101c35;
+            --bg-card: #0e1320;
+            --gold: #c9a24b;
+            --gold-light: #e4c77f;
+            --gold-dark: #9b772c;
+            --gold-border: rgba(201, 162, 75, 0.3);
+            --gold-glow: rgba(201, 162, 75, 0.22);
+            --text-white: #f8f6f0;
+            --text-soft: #c9ceda;
+            --text-muted: #8b94a7;
+            --border: rgba(255, 255, 255, 0.09);
+            --success: #3fb984;
+            --danger: #e05d5d;
+            --font-display: 'Cinzel', Georgia, serif;
+            --font-editorial: 'Cormorant Garamond', Georgia, serif;
+            --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+            --tr: 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: radial-gradient(circle at 12% 0%, rgba(17, 30, 56, .6) 0%, transparent 45%), radial-gradient(circle at 88% 18%, rgba(201, 162, 75, .07) 0%, transparent 40%), var(--bg-obsidian);
+            color: var(--text-white);
+            font-family: var(--font-body);
+            font-size: 15px;
+            line-height: 1.6;
+            overflow-x: hidden
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color var(--tr)
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: var(--font-display);
+            font-weight: 500;
+            letter-spacing: .04em
+        }
+
+        .page-view {
+            display: none;
+            animation: fadeIn .4s ease
+        }
+
+        .page-view.active {
+            display: block
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        .announcement-bar {
+            background: linear-gradient(90deg, #070b14, #101b33, #070b14);
+            border-bottom: 1px solid rgba(201, 162, 75, .24);
+            color: var(--text-soft);
+            font-size: 11.5px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            padding: 8px 14px;
+            text-align: center
+        }
+
+        .announcement-bar strong {
+            color: var(--gold-light)
+        }
+
+        .auravan-nav {
+            background: rgba(6, 7, 10, .88);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 0;
+            z-index: 1030
+        }
+
+        .brand-logo {
+            font-family: var(--font-display);
+            font-size: 1.55rem;
+            font-weight: 700;
+            letter-spacing: .24em;
+            line-height: 1;
+            display: inline-flex
+        }
+
+        .logo-aura {
+            color: #fff
+        }
+
+        .logo-van {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent
+        }
+
+        .logo-sub {
+            display: block;
+            font-size: 8.5px;
+            letter-spacing: .4em;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-top: 4px;
+            font-family: var(--font-body)
+        }
+
+        .auravan-nav .nav-link {
+            color: var(--text-soft);
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            padding: 8px 14px !important;
+            cursor: pointer;
+            position: relative
+        }
+
+        .auravan-nav .nav-link:hover,
+        .auravan-nav .nav-link.active {
+            color: var(--gold-light)
+        }
+
+        .auravan-nav .nav-link.active::after {
+            content: '';
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 2px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent)
+        }
+
+        .nav-icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, .03);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            cursor: pointer;
+            transition: all var(--tr)
+        }
+
+        .nav-icon-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold-light);
+            background: rgba(201, 162, 75, .1)
+        }
+
+        .nav-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 99px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            color: #06070a;
+            font-size: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 26px;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+            color: #07080b;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all var(--tr);
+            box-shadow: 0 10px 24px rgba(201, 162, 75, .25)
+        }
+
+        .btn-gold:hover {
+            color: #000;
+            transform: translateY(-2px);
+            box-shadow: 0 14px 32px rgba(201, 162, 75, .4)
+        }
+
+        .btn-outline-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 24px;
+            background: transparent;
+            color: var(--gold-light);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: .13em;
+            text-transform: uppercase;
+            border: 1px solid var(--gold-border);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all var(--tr)
+        }
+
+        .btn-outline-gold:hover {
+            background: rgba(201, 162, 75, .12);
+            border-color: var(--gold-light);
+            color: #fff
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .28em;
+            text-transform: uppercase;
+            margin-bottom: 10px
+        }
+
+        .eyebrow::before {
+            content: '';
+            width: 24px;
+            height: 1px;
+            background: var(--gold)
+        }
+
+        .section-pad {
+            padding: 76px 0
+        }
+
+        .section-navy {
+            background: linear-gradient(180deg, rgba(10, 19, 38, .76), rgba(6, 7, 10, .96));
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border)
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 3.4vw, 2.8rem);
+            margin-bottom: 12px
+        }
+
+        .hero {
+            position: relative;
+            min-height: 86vh;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(201, 162, 75, .16)
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center right;
+            animation: zoom 20s ease-in-out infinite alternate
+        }
+
+        @keyframes zoom {
+            from {
+                transform: scale(1)
+            }
+
+            to {
+                transform: scale(1.07)
+            }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(95deg, rgba(6, 7, 10, .96) 0%, rgba(6, 10, 20, .82) 45%, rgba(6, 7, 10, .35) 78%, rgba(6, 7, 10, .6) 100%), linear-gradient(0deg, rgba(6, 7, 10, .96), transparent 30%)
+        }
+
+        .hero-title {
+            font-size: clamp(2.4rem, 5.2vw, 4.5rem);
+            font-weight: 600;
+            line-height: 1.08;
+            letter-spacing: .06em;
+            margin-bottom: 18px
+        }
+
+        .hero-gold {
+            background: linear-gradient(135deg, #f3deb0, var(--gold), var(--gold-dark));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent
+        }
+
+        .hero-sub {
+            font-family: var(--font-editorial);
+            font-style: italic;
+            font-size: clamp(1.2rem, 2vw, 1.55rem);
+            color: var(--text-soft);
+            margin-bottom: 32px
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 15px;
+            border-radius: 99px;
+            border: 1px solid var(--gold-border);
+            background: rgba(10, 19, 38, .7);
+            color: var(--gold-light);
+            font-size: 11px;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            margin-bottom: 22px
+        }
+
+        .collection-card {
+            position: relative;
+            display: block;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            aspect-ratio: 4/5;
+            cursor: pointer;
+            transition: all var(--tr)
+        }
+
+        .collection-card.wide {
+            aspect-ratio: 16/10
+        }
+
+        .collection-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .7s ease
+        }
+
+        .collection-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(6, 7, 10, .06) 25%, rgba(6, 9, 18, .92) 100%)
+        }
+
+        .collection-card:hover {
+            border-color: var(--gold-border);
+            transform: translateY(-5px)
+        }
+
+        .collection-card:hover img {
+            transform: scale(1.08)
+        }
+
+        .collection-info {
+            position: absolute;
+            left: 22px;
+            right: 22px;
+            bottom: 22px;
+            z-index: 2
+        }
+
+        .product-card {
+            background: linear-gradient(180deg, #101625, #090d16);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transition: all var(--tr)
+        }
+
+        .product-card.women {
+            background: linear-gradient(180deg, #13182a, #0b0e19);
+            border-color: rgba(228, 199, 127, .18)
+        }
+
+        .product-card:hover {
+            border-color: rgba(201, 162, 75, .5);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 42px rgba(0, 0, 0, .55)
+        }
+
+        .prod-img {
+            position: relative;
+            aspect-ratio: 1/1;
+            overflow: hidden;
+            background: #090d16;
+            cursor: pointer
+        }
+
+        .prod-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .6s ease
+        }
+
+        .product-card:hover .prod-img img {
+            transform: scale(1.07)
+        }
+
+        .prod-badges {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            z-index: 2
+        }
+
+        .badge-disc {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            color: #06070a;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 4px;
+            text-transform: uppercase
+        }
+
+        .badge-tag {
+            background: rgba(6, 7, 10, .8);
+            border: 1px solid rgba(255, 255, 255, .16);
+            color: #fff;
+            font-size: 10px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-transform: uppercase
+        }
+
+        .prod-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 2
+        }
+
+        .icon-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, .18);
+            background: rgba(8, 11, 18, .8);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all .2s
+        }
+
+        .icon-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold-light)
+        }
+
+        .icon-btn.active {
+            border-color: var(--danger);
+            color: var(--danger);
+            background: rgba(224, 93, 93, .18)
+        }
+
+        .prod-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex: 1
+        }
+
+        .prod-cat {
+            font-size: 10px;
+            font-weight: 600;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--gold)
+        }
+
+        .prod-title {
+            font-family: var(--font-display);
+            font-size: 1rem;
+            color: #fff;
+            margin: 4px 0;
+            cursor: pointer
+        }
+
+        .prod-title:hover {
+            color: var(--gold-light)
+        }
+
+        .prod-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: auto
+        }
+
+        .btn-c {
+            padding: 9px 6px;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            border-radius: 6px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, .04);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, .16);
+            transition: all .2s
+        }
+
+        .btn-c:hover {
+            border-color: var(--gold);
+            color: var(--gold-light)
+        }
+
+        .btn-b {
+            padding: 9px 6px;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            border-radius: 6px;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            color: #06070a;
+            border: none;
+            transition: all .2s
+        }
+
+        .btn-b:hover {
+            filter: brightness(1.08)
+        }
+
+        .panel {
+            background: linear-gradient(180deg, #0f1626, #090d16);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px
+        }
+
+        .spec-card {
+            background: rgba(16, 23, 39, .65);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px 14px
+        }
+
+        .filter-bar {
+            background: rgba(13, 19, 34, .85);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px
+        }
+
+        .chip {
+            padding: 7px 16px;
+            border-radius: 99px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--text-soft);
+            font-size: 11.5px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all .2s
+        }
+
+        .chip:hover {
+            border-color: var(--gold-border);
+            color: var(--gold-light)
+        }
+
+        .chip.active {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            border-color: transparent;
+            color: #06070a;
+            font-weight: 700
+        }
+
+        .av-input,
+        .av-select {
+            background: #080c15 !important;
+            border: 1px solid rgba(255, 255, 255, .15) !important;
+            color: #fff !important;
+            border-radius: 6px !important;
+            padding: 10px 14px !important
+        }
+
+        .av-input::placeholder {
+            color: var(--text-muted) !important
+        }
+
+        .av-input:focus,
+        .av-select:focus {
+            border-color: var(--gold) !important;
+            box-shadow: 0 0 0 3px var(--gold-glow) !important
+        }
+
+        .av-select option {
+            background: #0d1322;
+            color: #fff
+        }
+
+        .qty-box {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--border);
+            background: #080c15;
+            border-radius: 6px
+        }
+
+        .qty-box button {
+            width: 34px;
+            height: 36px;
+            background: transparent;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            font-size: 16px
+        }
+
+        .qty-box button:hover {
+            color: var(--gold-light);
+            background: rgba(201, 162, 75, .12)
+        }
+
+        .qty-box span {
+            width: 34px;
+            text-align: center;
+            font-weight: 600
+        }
+
+        .offer-box {
+            background: linear-gradient(125deg, #0b1429, #07090f 55%, #19150b);
+            border: 1px solid var(--gold-border);
+            border-radius: 18px;
+            padding: 42px
+        }
+
+        .cd-box {
+            background: rgba(6, 7, 10, .75);
+            border: 1px solid var(--gold-border);
+            border-radius: 6px;
+            padding: 10px 14px;
+            min-width: 68px;
+            text-align: center
+        }
+
+        .cd-num {
+            font-family: var(--font-display);
+            font-size: 1.45rem;
+            color: var(--gold-light);
+            line-height: 1
+        }
+
+        .cd-lbl {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: .14em;
+            margin-top: 4px
+        }
+
+        .page-hero {
+            padding: 64px 0 48px;
+            background: radial-gradient(circle at 80% 30%, rgba(201, 162, 75, .13), transparent 48%), linear-gradient(180deg, #0b1429, #06070a);
+            border-bottom: 1px solid var(--border)
+        }
+
+        .av-offcanvas,
+        .av-modal .modal-content {
+            background: #0a0f1c;
+            border: 1px solid var(--gold-border);
+            color: #fff
+        }
+
+        .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%)
+        }
+
+        .auth-tab {
+            padding: 14px;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--text-muted);
+            font-family: var(--font-display);
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            font-size: 12.5px;
+            cursor: pointer
+        }
+
+        .auth-tab.active {
+            color: var(--gold-light);
+            border-bottom-color: var(--gold);
+            background: rgba(201, 162, 75, .07)
+        }
+
+        .social-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-soft)
+        }
+
+        .social-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold-light)
+        }
+
+        .av-footer {
+            background: #040508;
+            border-top: 1px solid rgba(201, 162, 75, .2);
+            padding: 64px 0 24px
+        }
+
+        .toast-wrap {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .av-toast {
+            background: rgba(12, 18, 32, .96);
+            border: 1px solid var(--gold-border);
+            border-left: 3px solid var(--gold);
+            border-radius: 6px;
+            padding: 12px 16px;
+            min-width: 260px;
+            color: #fff;
+            font-size: 13px;
+            box-shadow: 0 16px 36px rgba(0, 0, 0, .6)
+        }
+
+        .accordion-item {
+            background: #0c1220 !important;
+            border: 1px solid var(--border) !important;
+            margin-bottom: 10px;
+            border-radius: 8px !important;
+            overflow: hidden
+        }
+
+        .accordion-button {
+            background: #0c1220 !important;
+            color: #fff !important;
+            box-shadow: none !important
+        }
+
+        .accordion-button:not(.collapsed) {
+            color: var(--gold-light) !important;
+            background: #10192e !important
+        }
+
+        .accordion-button::after {
+            filter: invert(1) sepia(1) saturate(3) hue-rotate(5deg)
+        }
+
+        @media(max-width:991px) {
+            .hero {
+                min-height: auto;
+                padding: 64px 0
+            }
+
+            .hero-overlay {
+                background: rgba(6, 7, 10, .86)
+            }
+
+            .auravan-nav .navbar-collapse {
+                background: #090d16;
+                border: 1px solid var(--gold-border);
+                border-radius: 10px;
+                padding: 14px;
+                margin-top: 12px
+            }
+        }
+
+        @media(max-width:575px) {
+            .prod-btns {
+                grid-template-columns: 1fr
+            }
+
+            .offer-box {
+                padding: 24px
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        Complimentary Insured Express Shipping Across India &nbsp;|&nbsp; Use code <strong>AURA15</strong> for 15% Off
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg sticky-top auravan-nav">
+        <div class="container">
+            <a class="navbar-brand" href="#home" onclick="navigate('home')">
+                <span class="brand-logo"><span class="logo-aura">AURA</span><span class="logo-van">VAN</span></span>
+                <span class="logo-sub">Premium Watches</span>
+            </a>
+            <button class="navbar-toggler border border-warning text-warning" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navMenu">
+                <i class="bi bi-list fs-4"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" data-nav="home" onclick="navigate('home')">Home</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" data-nav="men" onclick="navigate('men')">Men's Watches</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" data-nav="women" onclick="navigate('women')">Women's
+                            Watches</a></li>
+                    <li class="nav-item"><a class="nav-link" data-nav="about" onclick="navigate('about')">About Us</a>
+                    </li>
+                    <li class="nav-item"><a class="nav-link" data-nav="contact"
+                            onclick="navigate('contact')">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
+                    <button class="nav-icon-btn" data-bs-toggle="modal" data-bs-target="#searchModal" title="Search"><i
+                            class="bi bi-search"></i></button>
+                    <button class="nav-icon-btn" data-bs-toggle="offcanvas" data-bs-target="#wishDrawer"
+                        title="Wishlist">
+                        <i class="bi bi-heart"></i><span class="nav-badge d-none" id="wishBadge">0</span>
+                    </button>
+                    <button class="nav-icon-btn" data-bs-toggle="offcanvas" data-bs-target="#cartDrawer" title="Cart">
+                        <i class="bi bi-bag"></i><span class="nav-badge d-none" id="cartBadge">0</span>
+                    </button>
+                    <button class="btn-outline-gold py-2 px-3 ms-1" id="authNavBtn" style="font-size:11px;"
+                        onclick="navigate('login')">
+                        <i class="bi bi-person"></i> Login
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== 1. HOME VIEW ==================== -->
+    <main id="view-home" class="page-view active">
+        <section class="hero">
+            <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1920&q=85"
+                alt="Luxury Watch" class="hero-bg" />
+            <div class="hero-overlay"></div>
+            <div class="container position-relative py-5">
+                <div class="col-lg-7">
+                    <div class="hero-badge"><i class="bi bi-gem"></i> Haute Horlogerie 2026</div>
+                    <h1 class="hero-title">TIMELESS ELEGANCE,<br /><span class="hero-gold">DEFINED.</span></h1>
+                    <p class="hero-sub">Discover the Art of Premium Timekeeping.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <button class="btn-gold" onclick="navigate('men')">Shop Now <i
+                                class="bi bi-arrow-right"></i></button>
+                        <button class="btn-outline-gold"
+                            onclick="document.getElementById('collections').scrollIntoView({behavior:'smooth'})">Explore
+                            Collections</button>
+                    </div>
+                    <div class="d-flex flex-wrap gap-4 mt-5 pt-4 border-top border-secondary border-opacity-25">
+                        <div>
+                            <div class="fs-4" style="font-family:var(--font-display);color:var(--gold-light)">24+</div>
+                            <div class="small text-muted text-uppercase">Timepieces</div>
+                        </div>
+                        <div>
+                            <div class="fs-4" style="font-family:var(--font-display);color:var(--gold-light)">5 Yrs
+                            </div>
+                            <div class="small text-muted text-uppercase">Warranty</div>
+                        </div>
+                        <div>
+                            <div class="fs-4" style="font-family:var(--font-display);color:var(--gold-light)">4.9 ★
+                            </div>
+                            <div class="small text-muted text-uppercase">Collector Rating</div>
+                        </div>
+                        <div>
+                            <div class="fs-4" style="font-family:var(--font-display);color:var(--gold-light)">18K</div>
+                            <div class="small text-muted text-uppercase">Gold & Sapphire</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-pad" id="collections">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <div class="eyebrow">Curated Houses</div>
+                    <h2 class="section-title">Featured Collections</h2>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="collection-card" onclick="navigate('men')">
+                            <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=900&q=80"
+                                alt="Men's" />
+                            <div class="collection-info">
+                                <div class="small text-warning text-uppercase mb-1">12 Watches</div>
+                                <h4 class="text-white mb-1">Men's Collection</h4>
+                                <span class="small text-light">Explore Now <i class="bi bi-arrow-right"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-4">
+                        <div class="collection-card" onclick="navigate('women')">
+                            <img src="https://images.unsplash.com/photo-1594534475808-b18fc33b045e?auto=format&fit=crop&w=900&q=80"
+                                alt="Women's" />
+                            <div class="collection-info">
+                                <div class="small text-warning text-uppercase mb-1">12 Watches</div>
+                                <h4 class="text-white mb-1">Women's Collection</h4>
+                                <span class="small text-light">Explore Now <i class="bi bi-arrow-right"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 d-flex flex-column gap-4">
+                        <div class="collection-card wide flex-grow-1" onclick="navigate('men','Sports')">
+                            <img src="https://images.unsplash.com/photo-1548171915-e79a380a2a4b?auto=format&fit=crop&w=900&q=80"
+                                alt="Sports" />
+                            <div class="collection-info">
+                                <div class="small text-warning text-uppercase">Precision</div>
+                                <h5 class="text-white mb-0">Sports & Divers</h5>
+                            </div>
+                        </div>
+                        <div class="collection-card wide flex-grow-1" onclick="navigate('men','Smart')">
+                            <img src="https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=900&q=80"
+                                alt="Smart" />
+                            <div class="collection-info">
+                                <div class="small text-warning text-uppercase">Next-Gen</div>
+                                <h5 class="text-white mb-0">Smart Editions</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-pad section-navy">
+            <div class="container">
+                <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+                    <div>
+                        <div class="eyebrow">Collector Favorites</div>
+                        <h2 class="section-title mb-0">Best-Selling Watches</h2>
+                    </div>
+                    <button class="btn-outline-gold py-2 px-3" onclick="navigate('men')">View All</button>
+                </div>
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4" id="bestSellersGrid"></div>
+            </div>
+        </section>
+
+        <section class="section-pad">
+            <div class="container">
+                <div class="offer-box">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-lg-7">
+                            <div class="eyebrow">Limited-Time Privilege</div>
+                            <h2 class="section-title">Up To 20% Off + Extra 15% Off</h2>
+                            <p class="text-soft mb-4">Use privilege code <strong class="text-warning">AURA15</strong> at
+                                checkout on any Men's or Women's timepiece—includes velvet mahogany presentation box &
+                                insured delivery.</p>
+                            <div class="d-flex flex-wrap gap-2 mb-4">
+                                <div class="cd-box">
+                                    <div class="cd-num" id="cdD">03</div>
+                                    <div class="cd-lbl">Days</div>
+                                </div>
+                                <div class="cd-box">
+                                    <div class="cd-num" id="cdH">14</div>
+                                    <div class="cd-lbl">Hours</div>
+                                </div>
+                                <div class="cd-box">
+                                    <div class="cd-num" id="cdM">38</div>
+                                    <div class="cd-lbl">Mins</div>
+                                </div>
+                                <div class="cd-box">
+                                    <div class="cd-num" id="cdS">45</div>
+                                    <div class="cd-lbl">Secs</div>
+                                </div>
+                            </div>
+                            <div class="d-flex flex-wrap gap-3 align-items-center">
+                                <button class="btn-gold" onclick="navigate('women')">Claim Offer <i
+                                        class="bi bi-arrow-right"></i></button>
+                                <button class="btn-outline-gold" onclick="copyCode('AURA15')"><i
+                                        class="bi bi-ticket-perforated"></i> Copy AURA15</button>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=900&q=85"
+                                class="img-fluid rounded-4 w-100"
+                                style="border:1px solid var(--gold-border);max-height:360px;object-fit:cover"
+                                alt="Special Offer Watch" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-pad section-navy">
+            <div class="container">
+                <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+                    <div>
+                        <div class="eyebrow">Just Unveiled</div>
+                        <h2 class="section-title mb-0">New Arrivals</h2>
+                    </div>
+                    <button class="btn-outline-gold py-2 px-3" onclick="navigate('women')">Explore Women's</button>
+                </div>
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4" id="newArrivalsGrid"></div>
+            </div>
+        </section>
+
+        <section class="section-pad">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <div class="eyebrow">Verified Collectors</div>
+                    <h2 class="section-title">Customer Reviews</h2>
+                </div>
+                <div class="row g-4" id="reviewsGrid"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 2. MEN'S VIEW ==================== -->
+    <main id="view-men" class="page-view">
+        <section class="page-hero">
+            <div class="container">
+                <div class="eyebrow">Gentleman's Vault</div>
+                <h1 class="section-title mb-2">Men's Watches</h1>
+                <p class="text-muted mb-0">12 luxury, sports, classic, smart, and casual timepieces priced in Indian
+                    Rupees (₹).</p>
+            </div>
+        </section>
+        <section class="section-pad pt-5">
+            <div class="container">
+                <div class="filter-bar mb-4">
+                    <div class="row g-3 mb-3">
+                        <div class="col-lg-5"><input id="menSearch" class="form-control av-input"
+                                placeholder="Search men's watches..." oninput="renderCatalog('men')" /></div>
+                        <div class="col-sm-6 col-lg-3">
+                            <select id="menPrice" class="form-select av-select" onchange="renderCatalog('men')">
+                                <option value="all">All Prices</option>
+                                <option value="u30">Under ₹30,000</option>
+                                <option value="30to75">₹30,000 – ₹75,000</option>
+                                <option value="75to150">₹75,000 – ₹1,50,000</option>
+                                <option value="a150">Above ₹1,50,000</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-6 col-lg-4">
+                            <select id="menSort" class="form-select av-select" onchange="renderCatalog('men')">
+                                <option value="featured">Sort: Featured</option>
+                                <option value="asc">Price: Low to High</option>
+                                <option value="desc">Price: High to Low</option>
+                                <option value="rating">Highest Rated</option>
+                                <option value="disc">Biggest Discount</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2" id="menChips"></div>
+                </div>
+                <div class="small text-warning mb-3 text-uppercase" id="menCount"></div>
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4" id="menGrid"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 3. WOMEN'S VIEW ==================== -->
+    <main id="view-women" class="page-view">
+        <section class="page-hero">
+            <div class="container">
+                <div class="eyebrow">Haute Joaillerie Edit</div>
+                <h1 class="section-title mb-2">Women's Watches</h1>
+                <p class="text-muted mb-0">12 elegant timepieces across Luxury, Fashion, Classic, Minimalist, and Smart
+                    collections.</p>
+            </div>
+        </section>
+        <section class="section-pad pt-5">
+            <div class="container">
+                <div class="filter-bar mb-4">
+                    <div class="row g-3 mb-3">
+                        <div class="col-lg-5"><input id="womenSearch" class="form-control av-input"
+                                placeholder="Search women's watches..." oninput="renderCatalog('women')" /></div>
+                        <div class="col-sm-6 col-lg-3">
+                            <select id="womenPrice" class="form-select av-select" onchange="renderCatalog('women')">
+                                <option value="all">All Prices</option>
+                                <option value="u30">Under ₹30,000</option>
+                                <option value="30to75">₹30,000 – ₹75,000</option>
+                                <option value="75to150">₹75,000 – ₹1,50,000</option>
+                                <option value="a150">Above ₹1,50,000</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-6 col-lg-4">
+                            <select id="womenSort" class="form-select av-select" onchange="renderCatalog('women')">
+                                <option value="featured">Sort: Featured</option>
+                                <option value="asc">Price: Low to High</option>
+                                <option value="desc">Price: High to Low</option>
+                                <option value="rating">Highest Rated</option>
+                                <option value="disc">Biggest Discount</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2" id="womenChips"></div>
+                </div>
+                <div class="small text-warning mb-3 text-uppercase" id="womenCount"></div>
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4" id="womenGrid"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 4. PRODUCT DETAILS VIEW ==================== -->
+    <main id="view-product" class="page-view">
+        <section class="section-pad pt-5">
+            <div class="container" id="productDetailContent"></div>
+        </section>
+    </main>
+
+    <!-- ==================== 5. CART & WISHLIST VIEW ==================== -->
+    <main id="view-cart" class="page-view">
+        <section class="page-hero">
+            <div class="container">
+                <div class="eyebrow">Checkout</div>
+                <h1 class="section-title mb-0">Shopping Cart & Wishlist</h1>
+            </div>
+        </section>
+        <section class="section-pad pt-5">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="panel mb-4" id="cartPageItems"></div>
+                        <div class="panel" id="cartPageWishlist"></div>
+                        <div class="panel mt-4 d-none" id="orderHistoryBox"></div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="panel position-sticky" style="top:100px">
+                            <h5 class="mb-3" style="letter-spacing:.12em">ORDER SUMMARY</h5>
+                            <form class="d-flex gap-2 mb-2" onsubmit="applyCoupon(event)">
+                                <input id="couponInput" class="form-control av-input text-uppercase"
+                                    placeholder="Code: AURA15" />
+                                <button class="btn-outline-gold px-3" type="submit">Apply</button>
+                            </form>
+                            <div class="small mb-3" id="couponMsg"></div>
+                            <div id="cartSummary"></div>
+                            <button class="btn-gold w-100 py-3 mt-3" id="checkoutBtn" data-bs-toggle="modal"
+                                data-bs-target="#checkoutModal">Proceed to Checkout <i
+                                    class="bi bi-lock-fill ms-1"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 6. ABOUT VIEW ==================== -->
+    <main id="view-about" class="page-view">
+        <section class="page-hero">
+            <div class="container">
+                <div class="eyebrow">Our Heritage</div>
+                <h1 class="section-title mb-2">Where Time Becomes Legacy</h1>
+                <p class="text-muted mb-0">Founded in 1998 — uniting the prestige of Rolex, trust of Titan, precision of
+                    Tissot, and clarity of Apple.</p>
+            </div>
+        </section>
+        <section class="section-pad">
+            <div class="container">
+                <div class="row g-5 align-items-center mb-5">
+                    <div class="col-lg-6"><img
+                            src="https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?auto=format&fit=crop&w=1000&q=85"
+                            class="img-fluid rounded-4 w-100"
+                            style="border:1px solid var(--gold-border);aspect-ratio:4/3;object-fit:cover"
+                            alt="Heritage" /></div>
+                    <div class="col-lg-6">
+                        <div class="eyebrow">Philosophy</div>
+                        <h2 class="section-title">Crafted For Generations</h2>
+                        <p class="text-soft">Every AURAVAN watch undergoes 142 individual inspections—sapphire crystal
+                            clarity, pressure sealing, hand-polishing, and 72-hour calibration—before receiving its
+                            unique engraved serial number.</p>
+                        <div class="d-flex gap-3 mt-4"><button class="btn-gold" onclick="navigate('men')">Shop
+                                Men's</button><button class="btn-outline-gold" onclick="navigate('women')">Shop
+                                Women's</button></div>
+                    </div>
+                </div>
+                <div class="row g-4">
+                    <div class="col-md-3">
+                        <div class="panel h-100 text-center"><i class="bi bi-gem fs-1 text-warning mb-2 d-block"></i>
+                            <h6>Sapphire Crystal</h6>
+                            <p class="small text-muted mb-0">Anti-reflective scratch-proof glass.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="panel h-100 text-center"><i
+                                class="bi bi-gear-wide-connected fs-1 text-warning mb-2 d-block"></i>
+                            <h6>Master Calibres</h6>
+                            <p class="small text-muted mb-0">Automatic, tourbillon & solar quartz.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="panel h-100 text-center"><i class="bi bi-stars fs-1 text-warning mb-2 d-block"></i>
+                            <h6>18K Gold & Steel</h6>
+                            <p class="small text-muted mb-0">Mirror-finished luxury cases.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="panel h-100 text-center"><i
+                                class="bi bi-smartwatch fs-1 text-warning mb-2 d-block"></i>
+                            <h6>Smart Horology</h6>
+                            <p class="small text-muted mb-0">Titanium OLED smart luxury.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 7. CONTACT VIEW ==================== -->
+    <main id="view-contact" class="page-view">
+        <section class="page-hero">
+            <div class="container">
+                <div class="eyebrow">Concierge</div>
+                <h1 class="section-title mb-0">Contact Us</h1>
+            </div>
+        </section>
+        <section class="section-pad">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-lg-7">
+                        <div class="panel">
+                            <h4 class="mb-3">Send An Inquiry</h4>
+                            <form
+                                onsubmit="event.preventDefault();this.reset();document.getElementById('cOk').classList.remove('d-none');toast('Message sent to AURAVAN Concierge!');">
+                                <div class="row g-3">
+                                    <div class="col-md-6"><input class="form-control av-input" required
+                                            placeholder="Full Name" /></div>
+                                    <div class="col-md-6"><input type="email" class="form-control av-input" required
+                                            placeholder="Email Address" /></div>
+                                    <div class="col-12"><select class="form-select av-select">
+                                            <option>Product Consultation</option>
+                                            <option>Order & Delivery</option>
+                                            <option>Warranty & Servicing</option>
+                                            <option>Gifting & Appointments</option>
+                                        </select></div>
+                                    <div class="col-12"><textarea class="form-control av-input" rows="4" required
+                                            placeholder="How may we assist you?"></textarea></div>
+                                    <div class="col-12"><button class="btn-gold px-4" type="submit">Send Message <i
+                                                class="bi bi-send ms-1"></i></button></div>
+                                </div>
+                            </form>
+                            <div id="cOk" class="alert alert-success mt-3 d-none small">Thank you! Our watch specialist
+                                will respond within 4 hours.</div>
+                        </div>
+                    </div>
+                    <div class="col-lg-5 d-flex flex-column gap-3">
+                        <div class="panel">
+                            <h6><i class="bi bi-geo-alt text-warning me-2"></i>Mumbai Flagship Salon</h6>
+                            <p class="small text-muted mb-0">14 Rampart Row, Kala Ghoda, Fort, Mumbai
+                                400001<br />Mon–Sun: 11:00 AM – 8:30 PM</p>
+                        </div>
+                        <div class="panel">
+                            <h6><i class="bi bi-building text-warning me-2"></i>New Delhi Boutique</h6>
+                            <p class="small text-muted mb-0">Suite 208, DLF Emporio, Vasant Kunj, New Delhi
+                                110070<br />Mon–Sun: 11:00 AM – 9:00 PM</p>
+                        </div>
+                        <div class="panel">
+                            <h6><i class="bi bi-telephone text-warning me-2"></i>Direct Concierge</h6>
+                            <p class="small text-muted mb-0">+91 22 4890 1998 | concierge@auravan.in</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="accordion mx-auto mt-5" style="max-width:820px" id="faqAcc">
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse"
+                                data-bs-target="#f1">Are all AURAVAN watches authentic?</button></h2>
+                        <div id="f1" class="accordion-collapse collapse show" data-bs-parent="#faqAcc">
+                            <div class="accordion-body text-soft small">Yes, every watch includes a stamped Certificate
+                                of Authenticity, engraved serial number, and up to 5-year international warranty.</div>
+                        </div>
+                    </div>
+                    <div class="accordion-item">
+                        <h2 class="accordion-header"><button class="accordion-button collapsed"
+                                data-bs-toggle="collapse" data-bs-target="#f2">Which promo codes can I use?</button>
+                        </h2>
+                        <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faqAcc">
+                            <div class="accordion-body text-soft small">Apply <strong>AURA15</strong> (15% off),
+                                <strong>FIRST10</strong> (10% off), or <strong>LUXE20</strong> (20% off orders above
+                                ₹1,00,000) in the Shopping Cart.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 8. LOGIN / SIGNUP VIEW ==================== -->
+    <main id="view-login" class="page-view">
+        <section class="section-pad">
+            <div class="container">
+                <div class="panel mx-auto p-0 overflow-hidden" style="max-width:540px;border-color:var(--gold-border)">
+                    <div id="authOut">
+                        <div class="d-grid" style="grid-template-columns:1fr 1fr;border-bottom:1px solid var(--border)">
+                            <button class="auth-tab active" id="tLog" onclick="switchAuth('login')">Sign In</button>
+                            <button class="auth-tab" id="tSig" onclick="switchAuth('signup')">Sign Up</button>
+                        </div>
+                        <div class="p-4 p-md-5">
+                            <div id="authMsg" class="alert small d-none"></div>
+                            <form id="loginForm" onsubmit="doLogin(event)">
+                                <h4 class="mb-1">Welcome Back</h4>
+                                <p class="small text-muted mb-4">Sign in to sync your bag and orders.</p>
+                                <input type="email" id="lEmail" class="form-control av-input mb-3" required
+                                    placeholder="Email address" />
+                                <input type="password" id="lPass" class="form-control av-input mb-2" required
+                                    placeholder="Password" />
+                                <div class="text-end mb-3"><button type="button"
+                                        class="btn btn-link p-0 small text-warning text-decoration-none"
+                                        onclick="fillDemo()">Use Demo Account</button></div>
+                                <button class="btn-gold w-100 py-3" type="submit">Sign In</button>
+                            </form>
+                            <form id="signupForm" class="d-none" onsubmit="doSignup(event)">
+                                <h4 class="mb-1">Create Account</h4>
+                                <p class="small text-muted mb-4">Join the AURAVAN private collector circle.</p>
+                                <input id="sName" class="form-control av-input mb-3" required placeholder="Full Name" />
+                                <input type="email" id="sEmail" class="form-control av-input mb-3" required
+                                    placeholder="Email address" />
+                                <input type="password" id="sPass" class="form-control av-input mb-3" required
+                                    minlength="6" placeholder="Password (min 6 chars)" />
+                                <button class="btn-gold w-100 py-3" type="submit">Create Account</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div id="authIn" class="d-none p-5 text-center">
+                        <i class="bi bi-person-check display-3 text-warning d-block mb-2"></i>
+                        <h4 id="uName"></h4>
+                        <p class="small text-muted mb-4" id="uEmail"></p>
+                        <div class="d-flex gap-2 justify-content-center"><button class="btn-gold"
+                                onclick="navigate('cart')">My Cart</button><button class="btn-outline-gold"
+                                onclick="doLogout()">Sign Out</button></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="av-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <span class="brand-logo" style="font-size:1.7rem"><span class="logo-aura">AURA</span><span
+                            class="logo-van">VAN</span></span>
+                    <span class="logo-sub mb-3">Premium Watches • Est. 1998</span>
+                    <p class="small text-muted">Swiss-inspired luxury timekeeping crafted for modern collectors across
+                        India and worldwide.</p>
+                    <div class="d-flex gap-2 mt-3">
+                        <a href="https://instagram.com" target="_blank" class="social-btn"><i
+                                class="bi bi-instagram"></i></a>
+                        <a href="https://facebook.com" target="_blank" class="social-btn"><i
+                                class="bi bi-facebook"></i></a>
+                        <a href="https://x.com" target="_blank" class="social-btn"><i class="bi bi-twitter-x"></i></a>
+                        <a href="https://youtube.com" target="_blank" class="social-btn"><i
+                                class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="text-warning text-uppercase small mb-3">Collections</h6>
+                    <div class="d-flex flex-column gap-2 small text-muted">
+                        <a href="#men" onclick="navigate('men')">Men's Watches</a><a href="#women"
+                            onclick="navigate('women')">Women's Watches</a>
+                        <a href="#men" onclick="navigate('men','Luxury')">Luxury Editions</a><a href="#men"
+                            onclick="navigate('men','Smart')">Smart Watches</a>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-2">
+                    <h6 class="text-warning text-uppercase small mb-3">Maison</h6>
+                    <div class="d-flex flex-column gap-2 small text-muted">
+                        <a href="#about" onclick="navigate('about')">About Us</a><a href="#contact"
+                            onclick="navigate('contact')">Contact</a>
+                        <a href="#cart" onclick="navigate('cart')">Shopping Cart</a><a href="#login"
+                            onclick="navigate('login')">Login / Signup</a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="text-warning text-uppercase small mb-3">Private Newsletter</h6>
+                    <form class="d-flex gap-2"
+                        onsubmit="event.preventDefault();this.reset();toast('Subscribed to AURAVAN Private Circle!');">
+                        <input type="email" class="form-control av-input" required placeholder="Your email" />
+                        <button class="btn-gold px-3" type="submit">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-top border-secondary border-opacity-25 mt-4 pt-3 text-center small text-muted">
+                &copy; 2026 <strong class="text-white">AURA</strong><strong style="color:var(--gold)">VAN</strong>
+                Premium Watches. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer -->
+    <div class="offcanvas offcanvas-end av-offcanvas" tabindex="-1" id="cartDrawer">
+        <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
+            <h5 class="mb-0" style="letter-spacing:.12em"><i class="bi bi-bag text-warning me-2"></i>SHOPPING BAG</h5>
+            <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column" id="cartDrawerBody"></div>
+    </div>
+
+    <!-- Wishlist Drawer -->
+    <div class="offcanvas offcanvas-end av-offcanvas" tabindex="-1" id="wishDrawer">
+        <div class="offcanvas-header border-bottom border-secondary border-opacity-25">
+            <h5 class="mb-0" style="letter-spacing:.12em"><i class="bi bi-heart text-warning me-2"></i>WISHLIST</h5>
+            <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body" id="wishDrawerBody"></div>
+    </div>
+
+    <!-- Search Modal -->
+    <div class="modal fade av-modal" id="searchModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <input id="globalSearch" class="form-control bg-transparent border-0 text-white shadow-none fs-5"
+                        placeholder="Search 24 luxury watches..." oninput="runSearch(this.value)" />
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="searchResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal fade av-modal" id="checkoutModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-secondary border-opacity-25">
+                    <h5 class="mb-0">Express Checkout</h5><button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form onsubmit="placeOrder(event)">
+                        <input class="form-control av-input mb-2" required placeholder="Full Name" id="coName" />
+                        <input class="form-control av-input mb-2" required placeholder="Phone Number" />
+                        <input class="form-control av-input mb-2" required placeholder="Delivery Address" />
+                        <div class="row g-2 mb-3">
+                            <div class="col-6"><input class="form-control av-input" required placeholder="City"
+                                    id="coCity" /></div>
+                            <div class="col-6"><input class="form-control av-input" required pattern="[0-9]{6}"
+                                    placeholder="6-digit PIN" /></div>
+                        </div>
+                        <select class="form-select av-select mb-3" id="coPay">
+                            <option>UPI / QR Payment</option>
+                            <option>Credit / Debit Card</option>
+                            <option>Cash on Delivery</option>
+                        </select>
+                        <button class="btn-gold w-100 py-3" type="submit">Confirm Order (<span
+                                id="coAmt">₹0</span>)</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-wrap" id="toastWrap"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const PRODUCTS = [
+            // 12 MEN'S WATCHES
+            { id: 'm1', name: 'Auravan Sovereign Perpetual', g: 'men', c: 'Luxury', p: 185000, op: 220000, r: 4.9, tag: 'Bestseller', best: 1, img: 'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=800&q=80', s: '41mm • 18K Gold & Steel • Automatic' },
+            { id: 'm2', name: 'Auravan Imperial Tourbillon', g: 'men', c: 'Luxury', p: 345000, op: 395000, r: 5.0, tag: 'Limited', best: 1, isNew: 1, img: 'https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=800&q=80', s: '42mm • Rose Gold • Skeleton' },
+            { id: 'm3', name: 'Auravan Monarch Gold', g: 'men', c: 'Luxury', p: 142000, op: 168000, r: 4.8, tag: 'Signature', img: 'https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?auto=format&fit=crop&w=800&q=80', s: '40mm • Champagne Gold • Automatic' },
+            { id: 'm4', name: 'Auravan Apex Chrono Diver', g: 'men', c: 'Sports', p: 68500, op: 82000, r: 4.8, tag: 'Bestseller', best: 1, img: 'https://images.unsplash.com/photo-1548171915-e79a380a2a4b?auto=format&fit=crop&w=800&q=80', s: '43mm • Ceramic Bezel • Chronograph' },
+            { id: 'm5', name: 'Auravan Velocity Tachymeter', g: 'men', c: 'Sports', p: 54900, op: 64500, r: 4.7, tag: 'Motorsport', isNew: 1, img: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=80', s: '42mm • Black PVD • Tachymeter' },
+            { id: 'm6', name: 'Auravan Titan Abyss 300M', g: 'men', c: 'Sports', p: 76000, op: 89000, r: 4.9, tag: 'New Arrival', isNew: 1, img: 'https://images.unsplash.com/photo-1547996160-81dfa63595aa?auto=format&fit=crop&w=800&q=80', s: '42mm • Navy Ceramic • 300M Diver' },
+            { id: 'm7', name: 'Auravan Heritage 1928', g: 'men', c: 'Classic', p: 48900, op: 59000, r: 4.8, tag: 'Timeless', img: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80', s: '39mm • Silver Dial • Black Leather' },
+            { id: 'm8', name: 'Auravan Genève Roman', g: 'men', c: 'Classic', p: 56500, op: 68000, r: 4.9, tag: 'Classic Icon', img: 'https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=800&q=80', s: '40mm • Roman Numerals • Gold' },
+            { id: 'm9', name: 'Auravan Horizon Ultra GT', g: 'men', c: 'Smart', p: 42999, op: 49999, r: 4.8, tag: 'Smart Luxe', best: 1, isNew: 1, img: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=800&q=80', s: '46mm • Titanium • OLED Smart' },
+            { id: 'm10', name: 'Auravan Pulse Luxe Pro', g: 'men', c: 'Smart', p: 36999, op: 44999, r: 4.7, tag: 'Trending', img: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80', s: '44mm • Gold Bezel • AMOLED' },
+            { id: 'm11', name: 'Auravan Drift Field Matte', g: 'men', c: 'Casual', p: 24900, op: 31000, r: 4.6, tag: 'Value Pick', img: 'https://images.unsplash.com/photo-1539874754764-5a96559165b0?auto=format&fit=crop&w=800&q=80', s: '40mm • Slate Navy • Leather' },
+            { id: 'm12', name: 'Auravan Nomad Steel', g: 'men', c: 'Casual', p: 28500, op: 35000, r: 4.7, tag: 'Everyday', img: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=800&q=80', s: '40mm • Charcoal • Brushed Steel' },
+            // 12 WOMEN'S WATCHES
+            { id: 'w1', name: 'Auravan Lumière Diamond', g: 'women', c: 'Luxury', p: 165000, op: 195000, r: 5.0, tag: 'Signature', best: 1, img: 'https://images.unsplash.com/photo-1594534475808-b18fc33b045e?auto=format&fit=crop&w=800&q=80', s: '31mm • Diamond Bezel • Pearl' },
+            { id: 'w2', name: 'Auravan Empress Rose Gold', g: 'women', c: 'Luxury', p: 128000, op: 152000, r: 4.9, tag: 'Bestseller', best: 1, isNew: 1, img: 'https://images.unsplash.com/photo-1612817159949-195b6eb9e31a?auto=format&fit=crop&w=800&q=80', s: '32mm • Rose Gold • Champagne' },
+            { id: 'w3', name: 'Auravan Celestial Moonphase', g: 'women', c: 'Luxury', p: 192000, op: 225000, r: 4.9, tag: 'New Arrival', isNew: 1, img: 'https://images.unsplash.com/photo-1518131672697-613becd4fab5?auto=format&fit=crop&w=800&q=80', s: '34mm • Navy Aventurine • Moon' },
+            { id: 'w4', name: 'Auravan Solitaire Mesh', g: 'women', c: 'Fashion', p: 29500, op: 36000, r: 4.8, tag: 'Trending', best: 1, img: 'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=800&q=80', s: '30mm • Gold Mesh • Obsidian' },
+            { id: 'w5', name: 'Auravan Velvet Noir', g: 'women', c: 'Fashion', p: 24900, op: 30500, r: 4.7, tag: 'Chic Edit', img: 'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=80', s: '28mm • Glossy Noir • Bangle' },
+            { id: 'w6', name: 'Auravan Aura Pearl Chic', g: 'women', c: 'Fashion', p: 34500, op: 42000, r: 4.8, tag: 'New Arrival', img: 'https://images.unsplash.com/photo-1533139502658-0198f920d8e8?auto=format&fit=crop&w=800&q=80', s: '29mm • Ivory Pearl • Gold' },
+            { id: 'w7', name: 'Auravan Élan Roman Petite', g: 'women', c: 'Classic', p: 41500, op: 49500, r: 4.8, tag: 'Classic Icon', img: 'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&w=800&q=80', s: '26mm • Tank Case • Navy Strap' },
+            { id: 'w8', name: 'Auravan Riviera Two-Tone', g: 'women', c: 'Classic', p: 52000, op: 62000, r: 4.9, tag: 'Bestseller', img: 'https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?auto=format&fit=crop&w=800&q=80', s: '33mm • Two-Tone Gold & Steel' },
+            { id: 'w9', name: 'Auravan Serene Ultra-Slim', g: 'women', c: 'Minimalist', p: 19900, op: 25000, r: 4.7, tag: 'Value Pick', img: 'https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=800&q=80', s: '32mm • 5.8mm Slim • Taupe' },
+            { id: 'w10', name: 'Auravan Pure Frost Silver', g: 'women', c: 'Minimalist', p: 17500, op: 22000, r: 4.6, tag: 'Essential', img: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=800&q=80', s: '30mm • Silver Mesh • White' },
+            { id: 'w11', name: 'Auravan Nova Smart Elegance', g: 'women', c: 'Smart', p: 32999, op: 39999, r: 4.8, tag: 'Smart Luxe', best: 1, img: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80', s: '40mm • Rose Gold • AMOLED' },
+            { id: 'w12', name: 'Auravan Chrono Glow Mini', g: 'women', c: 'Smart', p: 27999, op: 34999, r: 4.7, tag: 'New Arrival', img: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=800&q=80', s: '38mm • Gold Frame • Navy Mesh' }
+        ];
+        const REVIEWS = [
+            { n: 'Vikramaditya Mehta', c: 'Mumbai', w: 'Sovereign Perpetual', q: 'Finishing on the gold bezel rivals Swiss icons costing triple. Draws admiration at every dinner.' },
+            { n: 'Ananya Kulkarni', c: 'Bengaluru', w: 'Lumière Diamond', q: 'The velvet presentation box and mother-of-pearl dial feel genuinely international and unforgettable.' },
+            { n: 'Rohan Malhotra', c: 'New Delhi', w: 'Horizon Ultra GT', q: 'Finally a smartwatch that looks like fine horology. Titanium bezel and 12-day battery are stellar.' }
+        ];
+        const COUPONS = { AURA15: { d: 0.15 }, FIRST10: { d: 0.10 }, LUXE20: { d: 0.20, min: 100000 } };
+        const catFilter = { men: 'All', women: 'All' };
+        const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+        const disc = (p, op) => op > p ? Math.round((op - p) / op * 100) : 0;
+        const byId = id => PRODUCTS.find(x => x.id === id);
+        const getLS = (k, fb) => { try { return JSON.parse(localStorage.getItem(k)) ?? fb } catch { return fb } };
+        const setLS = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+        function toast(msg) {
+            const el = document.createElement('div'); el.className = 'av-toast'; el.innerHTML = msg;
+            document.getElementById('toastWrap').appendChild(el);
+            setTimeout(() => el.remove(), 3000);
+        }
+        function copyCode(code) {
+            navigator.clipboard?.writeText(code).catch(() => { });
+            toast(`<i class="bi bi-ticket-perforated text-warning me-2"></i>Copied code <strong>${code}</strong>!`);
+        }
+        function navigate(view, category) {
+            document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active'));
+            document.getElementById('view-' + view).classList.add('active');
+            document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === view));
+            if (category && (view === 'men' || view === 'women')) { catFilter[view] = category; buildChips(view); renderCatalog(view); }
+            if (view === 'cart') renderCartPage();
+            if (view === 'login') syncAuthUI();
+            const collapse = document.getElementById('navMenu');
+            if (collapse.classList.contains('show')) bootstrap.Collapse.getInstance(collapse)?.hide();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function cardHTML(p) {
+            const d = disc(p.p, p.op), wl = getLS('av_wish', []).includes(p.id);
+            return `<div class="col"><article class="product-card ${p.g === 'women' ? 'women' : ''}">
+        <div class="prod-img" onclick="openProduct('${p.id}')">
+          <img src="${p.img}" alt="${p.name}" loading="lazy" />
+          <div class="prod-badges">${d ? `<span class="badge-disc">${d}% OFF</span>` : ''}<span class="badge-tag">${p.tag}</span></div>
+          <div class="prod-actions" onclick="event.stopPropagation()">
+            <button class="icon-btn ${wl ? 'active' : ''}" onclick="toggleWish('${p.id}')" title="Wishlist"><i class="bi ${wl ? 'bi-heart-fill' : 'bi-heart'}"></i></button>
+            <button class="icon-btn" onclick="openProduct('${p.id}')" title="Details"><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <div class="prod-body">
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="prod-cat">${p.c}</span>
+            <span class="small text-warning">${p.r} ★</span>
+          </div>
+          <div class="prod-title" onclick="openProduct('${p.id}')">${p.name}</div>
+          <div class="small text-muted mb-2">${p.s}</div>
+          <div class="d-flex align-items-baseline gap-2 mb-3">
+            <span class="fw-bold fs-6 text-white">${fmt(p.p)}</span>
+            <span class="small text-muted text-decoration-line-through">${fmt(p.op)}</span>
+          </div>
+          <div class="prod-btns">
+            <button class="btn-c" onclick="addCart('${p.id}')"><i class="bi bi-bag-plus"></i> Add</button>
+            <button class="btn-b" onclick="addCart('${p.id}',1,false);navigate('cart')">Buy Now</button>
+          </div>
+        </div>
+      </article></div>`;
+        }
+
+        function buildChips(g) {
+            const cats = g === 'men' ? ['All', 'Luxury', 'Sports', 'Classic', 'Smart', 'Casual'] : ['All', 'Luxury', 'Fashion', 'Classic', 'Minimalist', 'Smart'];
+            document.getElementById(g + 'Chips').innerHTML = cats.map(c =>
+                `<button class="chip ${catFilter[g] === c ? 'active' : ''}" onclick="catFilter['${g}']='${c}';buildChips('${g}');renderCatalog('${g}')">${c}</button>`
+            ).join('');
+        }
+        function renderCatalog(g) {
+            const q = (document.getElementById(g + 'Search').value || '').toLowerCase();
+            const pr = document.getElementById(g + 'Price').value;
+            const so = document.getElementById(g + 'Sort').value;
+            let list = PRODUCTS.filter(p => p.g === g);
+            if (catFilter[g] !== 'All') list = list.filter(p => p.c === catFilter[g]);
+            if (q) list = list.filter(p => p.name.toLowerCase().includes(q) || p.c.toLowerCase().includes(q) || p.s.toLowerCase().includes(q));
+            if (pr === 'u30') list = list.filter(p => p.p < 30000);
+            if (pr === '30to75') list = list.filter(p => p.p >= 30000 && p.p <= 75000);
+            if (pr === '75to150') list = list.filter(p => p.p > 75000 && p.p <= 150000);
+            if (pr === 'a150') list = list.filter(p => p.p > 150000);
+            if (so === 'asc') list.sort((a, b) => a.p - b.p);
+            if (so === 'desc') list.sort((a, b) => b.p - a.p);
+            if (so === 'rating') list.sort((a, b) => b.r - a.r);
+            if (so === 'disc') list.sort((a, b) => disc(b.p, b.op) - disc(a.p, a.op));
+            document.getElementById(g + 'Count').textContent = `Showing ${list.length} timepiece${list.length === 1 ? '' : 's'}`;
+            document.getElementById(g + 'Grid').innerHTML = list.length ? list.map(cardHTML).join('') : `<div class="col-12 text-center py-5 text-muted">No watches match your filter.</div>`;
+        }
+
+        let pdpQty = 1;
+        function openProduct(id) {
+            const p = byId(id); pdpQty = 1;
+            const d = disc(p.p, p.op), wl = getLS('av_wish', []).includes(p.id);
+            const rel = PRODUCTS.filter(x => x.g === p.g && x.id !== p.id).slice(0, 4);
+            document.getElementById('productDetailContent').innerHTML = `
+        <button class="btn-outline-gold py-1 px-3 mb-4" onclick="navigate('${p.g}')"><i class="bi bi-arrow-left"></i> Back to ${p.g === 'men' ? "Men's" : "Women's"}</button>
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-6"><img src="${p.img}" class="img-fluid rounded-4 w-100" style="border:1px solid var(--gold-border);aspect-ratio:1/1;object-fit:cover" alt="${p.name}" /></div>
+          <div class="col-lg-6">
+            <span class="prod-cat">${p.g === 'men' ? "Men's" : "Women's"} • ${p.c}</span>
+            <h1 class="mt-2 mb-2">${p.name}</h1>
+            <div class="text-warning mb-3">${'★'.repeat(Math.round(p.r))} <span class="text-white ms-1">${p.r}</span> &nbsp;<span class="small text-success">• In Stock</span></div>
+            <div class="panel py-3 mb-4">
+              <span class="fs-2 fw-bold text-white">${fmt(p.p)}</span>
+              <span class="fs-5 text-muted text-decoration-line-through ms-2">${fmt(p.op)}</span>
+              ${d ? `<span class="badge-disc ms-2">Save ${d}%</span>` : ''}
+            </div>
+            <p class="text-soft mb-4">Precision-engineered luxury timepiece crafted with scratch-proof sapphire crystal, water resistance, and 5-year international AURAVAN warranty. Spec: ${p.s}.</p>
+            <div class="d-flex gap-2 mb-3">
+              <div class="qty-box"><button onclick="pdpQty=Math.max(1,pdpQty-1);document.getElementById('pq').textContent=pdpQty">−</button><span id="pq">1</span><button onclick="pdpQty++;document.getElementById('pq').textContent=pdpQty">+</button></div>
+              <button class="btn-outline-gold flex-grow-1" onclick="addCart('${p.id}',pdpQty)"><i class="bi bi-bag-plus"></i> Add to Cart</button>
+              <button class="icon-btn ${wl ? 'active' : ''}" style="width:46px;height:46px" onclick="toggleWish('${p.id}');openProduct('${p.id}')"><i class="bi ${wl ? 'bi-heart-fill' : 'bi-heart'}"></i></button>
+            </div>
+            <button class="btn-gold w-100 py-3" onclick="addCart('${p.id}',pdpQty,false);navigate('cart')">Buy Now — Express Checkout</button>
+          </div>
+        </div>
+        <h4 class="mt-5 pt-4 mb-3 border-top border-secondary border-opacity-25">Related Timepieces</h4>
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">${rel.map(cardHTML).join('')}</div>`;
+            navigate('product');
+        }
+
+        function addCart(id, qty = 1, open = true) {
+            const cart = getLS('av_cart', []), ex = cart.find(i => i.id === id);
+            if (ex) ex.qty += qty; else cart.push({ id, qty });
+            setLS('av_cart', cart); syncAll();
+            toast(`<i class="bi bi-bag-check text-warning me-2"></i>Added <strong>${byId(id).name}</strong>`);
+            if (open) bootstrap.Offcanvas.getOrCreateInstance(document.getElementById('cartDrawer')).show();
+        }
+        function chQty(id, d) {
+            let cart = getLS('av_cart', []); const it = cart.find(i => i.id === id);
+            if (it) { it.qty += d; if (it.qty <= 0) cart = cart.filter(i => i.id !== id); }
+            setLS('av_cart', cart); syncAll(); renderCartPage();
+        }
+        function toggleWish(id) {
+            let wl = getLS('av_wish', []), has = wl.includes(id);
+            wl = has ? wl.filter(x => x !== id) : [...wl, id];
+            setLS('av_wish', wl); syncAll();
+            renderCatalog('men'); renderCatalog('women');
+            if (document.getElementById('view-cart').classList.contains('active')) renderCartPage();
+            toast(has ? `Removed from wishlist` : `<i class="bi bi-heart-fill text-danger me-2"></i>Saved to wishlist`);
+        }
+        function totals() {
+            const cart = getLS('av_cart', []); let sub = 0, mrp = 0, cnt = 0;
+            cart.forEach(i => { const p = byId(i.id); if (p) { sub += p.p * i.qty; mrp += p.op * i.qty; cnt += i.qty; } });
+            const code = getLS('av_cpn', null), c = COUPONS[code];
+            const cDisc = (c && (!c.min || sub >= c.min)) ? Math.round(sub * c.d) : 0;
+            const ship = (sub === 0 || sub >= 25000) ? 0 : 499;
+            return { sub, mrp, save: mrp - sub, code: cDisc ? code : null, cDisc, ship, tot: sub - cDisc + ship, cnt };
+        }
+        function syncAll() {
+            const cart = getLS('av_cart', []), wl = getLS('av_wish', []), t = totals();
+            const cb = document.getElementById('cartBadge'), wb = document.getElementById('wishBadge');
+            cb.textContent = t.cnt; cb.classList.toggle('d-none', !t.cnt);
+            wb.textContent = wl.length; wb.classList.toggle('d-none', !wl.length);
+            document.getElementById('cartDrawerBody').innerHTML = !cart.length
+                ? `<div class="text-center my-auto text-muted"><i class="bi bi-bag-x fs-1 d-block mb-2"></i>Your bag is empty</div>`
+                : `<div class="flex-grow-1 overflow-auto">${cart.map(i => {
+                    const p = byId(i.id); return `<div class="d-flex gap-3 py-3 border-bottom border-secondary border-opacity-25">
+            <img src="${p.img}" width="64" height="64" class="rounded" style="object-fit:cover" />
+            <div class="flex-grow-1"><div class="small fw-semibold">${p.name}</div><div class="small text-warning">${fmt(p.p)}</div>
+            <div class="d-flex justify-content-between align-items-center mt-1"><div class="qty-box" style="transform:scale(.82);transform-origin:left">
+            <button onclick="chQty('${p.id}',-1)">−</button><span>${i.qty}</span><button onclick="chQty('${p.id}',1)">+</button></div>
+            <span class="small fw-bold">${fmt(p.p * i.qty)}</span></div></div></div>`
+                }).join('')}</div>
+          <div class="pt-3 border-top border-secondary border-opacity-25 mt-2">
+            <div class="d-flex justify-content-between fw-bold mb-3"><span>Total</span><span style="color:var(--gold-light)">${fmt(t.tot)}</span></div>
+            <button class="btn-gold w-100" data-bs-dismiss="offcanvas" onclick="navigate('cart')">View Cart & Checkout</button></div>`;
+            document.getElementById('wishDrawerBody').innerHTML = !wl.length
+                ? `<div class="text-center py-5 text-muted"><i class="bi bi-heart fs-1 d-block mb-2"></i>No saved watches</div>`
+                : wl.map(id => {
+                    const p = byId(id); return `<div class="d-flex gap-3 py-3 border-bottom border-secondary border-opacity-25">
+            <img src="${p.img}" width="60" height="60" class="rounded" style="object-fit:cover" />
+            <div class="flex-grow-1"><div class="small fw-semibold">${p.name}</div><div class="small text-warning mb-1">${fmt(p.p)}</div>
+            <button class="btn-b py-1 px-2" onclick="addCart('${p.id}',1,false);toggleWish('${p.id}')">Move to Bag</button>
+            <button class="btn btn-link text-danger small p-0 ms-2" onclick="toggleWish('${p.id}')">Remove</button></div></div>`
+                }).join('');
+        }
+        function renderCartPage() {
+            const cart = getLS('av_cart', []), wl = getLS('av_wish', []), t = totals();
+            document.getElementById('cartPageItems').innerHTML = !cart.length
+                ? `<div class="text-center py-5"><i class="bi bi-bag-x display-3 text-muted d-block mb-2"></i><h5>Your shopping bag is empty</h5><button class="btn-gold mt-3" onclick="navigate('men')">Explore Watches</button></div>`
+                : `<div class="d-flex justify-content-between mb-3"><h5 class="mb-0">Bag Items (${t.cnt})</h5><button class="btn btn-link p-0 small text-danger" onclick="setLS('av_cart',[]);setLS('av_cpn',null);syncAll();renderCartPage()">Clear</button></div>`
+                + cart.map(i => {
+                    const p = byId(i.id); return `<div class="d-flex flex-wrap gap-3 align-items-center py-3 border-top border-secondary border-opacity-25">
+            <img src="${p.img}" width="78" height="78" class="rounded" style="object-fit:cover;cursor:pointer" onclick="openProduct('${p.id}')" />
+            <div class="flex-grow-1"><div class="fw-semibold">${p.name}</div><div class="small text-muted">${p.s}</div>
+              <div class="d-flex align-items-center gap-3 mt-2"><div class="qty-box"><button onclick="chQty('${p.id}',-1)">−</button><span>${i.qty}</span><button onclick="chQty('${p.id}',1)">+</button></div>
+              <button class="btn btn-link p-0 small text-danger text-decoration-none" onclick="chQty('${p.id}',-999)">Remove</button></div></div>
+            <div class="text-end"><div class="fw-bold fs-5">${fmt(p.p * i.qty)}</div><div class="small text-muted text-decoration-line-through">${fmt(p.op * i.qty)}</div></div></div>`
+                }).join('');
+            document.getElementById('cartSummary').innerHTML = `
+        <div class="d-flex justify-content-between small mb-2"><span class="text-muted">MRP Total</span><span>${fmt(t.mrp)}</span></div>
+        <div class="d-flex justify-content-between small mb-2"><span class="text-muted">Discount Savings</span><span class="text-success">− ${fmt(t.save)}</span></div>
+        ${t.cDisc ? `<div class="d-flex justify-content-between small mb-2"><span class="text-warning">Coupon (${t.code})</span><span class="text-success">− ${fmt(t.cDisc)}</span></div>` : ''}
+        <div class="d-flex justify-content-between small mb-2"><span class="text-muted">Shipping</span><span class="text-success">${t.ship ? fmt(t.ship) : 'Free'}</span></div>
+        <div class="d-flex justify-content-between fw-bold fs-5 pt-3 border-top border-secondary border-opacity-25"><span>Total</span><span style="color:var(--gold-light)">${fmt(t.tot)}</span></div>`;
+            document.getElementById('coAmt').textContent = fmt(t.tot);
+            document.getElementById('checkoutBtn').disabled = !t.cnt;
+            document.getElementById('cartPageWishlist').innerHTML = `<h5 class="mb-3"><i class="bi bi-heart text-warning me-2"></i>Saved Wishlist (${wl.length})</h5>` + (!wl.length ? `<p class="small text-muted mb-0">No saved watches yet.</p>` : `<div class="row g-2">${wl.map(id => { const p = byId(id); return `<div class="col-md-6"><div class="spec-card d-flex gap-3 align-items-center"><img src="${p.img}" width="54" height="54" class="rounded" style="object-fit:cover" /><div class="flex-grow-1"><div class="small fw-semibold">${p.name}</div><div class="small text-warning">${fmt(p.p)}</div><button class="btn btn-link p-0 small text-warning text-decoration-none" onclick="addCart('${p.id}',1,false);toggleWish('${p.id}')">Move to Bag</button></div></div></div>` }).join('')}</div>`);
+            const ords = getLS('av_orders', []); const ob = document.getElementById('orderHistoryBox');
+            if (ords.length) { ob.classList.remove('d-none'); ob.innerHTML = `<h5 class="mb-3">Recent Orders</h5>` + ords.slice().reverse().map(o => `<div class="spec-card mb-2 d-flex justify-content-between small"><span><strong>#${o.id}</strong> • ${o.date} • ${o.city}</span><span class="text-warning fw-bold">${fmt(o.tot)}</span></div>`).join(''); }
+        }
+        function applyCoupon(e) {
+            e.preventDefault();
+            const code = document.getElementById('couponInput').value.trim().toUpperCase(), m = document.getElementById('couponMsg');
+            if (!COUPONS[code]) { m.innerHTML = '<span class="text-danger">Invalid code. Try AURA15 or FIRST10.</span>'; return; }
+            const c = COUPONS[code], t = totals();
+            if (c.min && t.sub < c.min) { m.innerHTML = `<span class="text-warning">Minimum order ${fmt(c.min)} required.</span>`; return; }
+            setLS('av_cpn', code); m.innerHTML = `<span class="text-success">Applied ${code}!</span>`; renderCartPage(); toast(`Coupon <strong>${code}</strong> applied!`);
+        }
+        function placeOrder(e) {
+            e.preventDefault(); const t = totals();
+            const o = { id: 'AV' + Math.floor(100000 + Math.random() * 900000), date: new Date().toLocaleDateString('en-IN'), city: document.getElementById('coCity').value, tot: t.tot };
+            setLS('av_orders', [...getLS('av_orders', []), o]);
+            setLS('av_cart', []); setLS('av_cpn', null);
+            bootstrap.Modal.getInstance(document.getElementById('checkoutModal')).hide();
+            syncAll(); renderCartPage();
+            toast(`<i class="bi bi-patch-check-fill text-success me-2"></i>Order <strong>#${o.id}</strong> confirmed!`);
+        }
+        function runSearch(q) {
+            q = (q || '').toLowerCase();
+            const m = q ? PRODUCTS.filter(p => p.name.toLowerCase().includes(q) || p.c.toLowerCase().includes(q) || p.g.includes(q)) : PRODUCTS.slice(0, 6);
+            document.getElementById('searchResults').innerHTML = m.slice(0, 8).map(p => `<div class="d-flex gap-3 align-items-center p-2 rounded" style="cursor:pointer" data-bs-dismiss="modal" onclick="openProduct('${p.id}')"><img src="${p.img}" width="50" height="50" class="rounded" style="object-fit:cover" /><div class="flex-grow-1"><div class="fw-semibold small">${p.name}</div><div class="small text-muted">${p.g} • ${p.c}</div></div><span class="fw-bold text-warning small">${fmt(p.p)}</span></div>`).join('') || '<div class="text-center text-muted py-4">No matches found.</div>';
+        }
+        function switchAuth(t) {
+            document.getElementById('tLog').classList.toggle('active', t === 'login');
+            document.getElementById('tSig').classList.toggle('active', t === 'signup');
+            document.getElementById('loginForm').classList.toggle('d-none', t !== 'login');
+            document.getElementById('signupForm').classList.toggle('d-none', t === 'login');
+            document.getElementById('authMsg').classList.add('d-none');
+        }
+        function fillDemo() { document.getElementById('lEmail').value = 'collector@auravan.in'; document.getElementById('lPass').value = 'auravan2026'; }
+        function doLogin(e) {
+            e.preventDefault(); const em = document.getElementById('lEmail').value.trim().toLowerCase(), pw = document.getElementById('lPass').value;
+            const u = (em === 'collector@auravan.in' && pw === 'auravan2026') ? { name: 'Vikramaditya Mehta', email: em } : getLS('av_users', []).find(x => x.email === em && x.pass === pw);
+            const m = document.getElementById('authMsg'); m.classList.remove('d-none');
+            if (!u) { m.className = 'alert alert-danger small'; m.textContent = 'Invalid credentials. Try Demo Account or Sign Up.'; return; }
+            setLS('av_sess', u); syncAuthUI(); toast(`Welcome back, ${u.name}!`);
+        }
+        function doSignup(e) {
+            e.preventDefault(); const name = document.getElementById('sName').value.trim(), em = document.getElementById('sEmail').value.trim().toLowerCase(), pass = document.getElementById('sPass').value;
+            const users = getLS('av_users', []); users.push({ name, email: em, pass }); setLS('av_users', users); setLS('av_sess', { name, email: em });
+            syncAuthUI(); toast(`Welcome to AURAVAN, ${name}!`);
+        }
+        function doLogout() { localStorage.removeItem('av_sess'); syncAuthUI(); toast('Signed out.'); }
+        function syncAuthUI() {
+            const s = getLS('av_sess', null), btn = document.getElementById('authNavBtn');
+            btn.innerHTML = s ? `<i class="bi bi-person-fill"></i> ${s.name.split(' ')[0]}` : `<i class="bi bi-person"></i> Login`;
+            document.getElementById('authOut').classList.toggle('d-none', !!s);
+            document.getElementById('authIn').classList.toggle('d-none', !s);
+            if (s) { document.getElementById('uName').textContent = s.name; document.getElementById('uEmail').textContent = s.email; }
+        }
+        let target = Date.now() + (3 * 86400 + 14 * 3600 + 38 * 60) * 1000;
+        setInterval(() => {
+            const d = Math.max(0, target - Date.now());
+            document.getElementById('cdD').textContent = String(Math.floor(d / 86400000)).padStart(2, '0');
+            document.getElementById('cdH').textContent = String(Math.floor(d / 3600000) % 24).padStart(2, '0');
+            document.getElementById('cdM').textContent = String(Math.floor(d / 60000) % 60).padStart(2, '0');
+            document.getElementById('cdS').textContent = String(Math.floor(d / 1000) % 60).padStart(2, '0');
+        }, 1000);
+
+        document.getElementById('bestSellersGrid').innerHTML = PRODUCTS.filter(p => p.best).slice(0, 8).map(cardHTML).join('');
+        document.getElementById('newArrivalsGrid').innerHTML = PRODUCTS.filter(p => p.isNew).slice(0, 4).map(cardHTML).join('');
+        document.getElementById('reviewsGrid').innerHTML = REVIEWS.map(r => `<div class="col-md-4"><div class="panel h-100"><div class="text-warning mb-2">★★★★★</div><p style="font-family:var(--font-editorial);font-size:1.15rem">“${r.q}”</p><div class="small fw-semibold">${r.n}</div><div class="small text-muted">${r.c} • <span class="text-warning">${r.w}</span></div></div></div>`).join('');
+        buildChips('men'); buildChips('women'); renderCatalog('men'); renderCatalog('women'); runSearch(''); syncAll(); syncAuthUI();
+    </script>
+</body>
+
+</html>
