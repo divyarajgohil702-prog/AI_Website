@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIFEHACK – Everyday Problem Solver</title>
+  <style>
+    :root {
+      --bg: #050a18;
+      --surface: #0b1327;
+      --card: #0f1a33;
+      --card-hover: #152447;
+      --border: rgba(96, 165, 250, 0.18);
+      --border-strong: rgba(56, 189, 248, 0.42);
+      --text: #edf3ff;
+      --muted: #9ab0d4;
+      --dim: #738ab3;
+      --blue: #2f81f7;
+      --cyan: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --danger: #ef4444;
+      --radius: 14px;
+      --shadow: 0 20px 45px rgba(2, 6, 20, 0.55);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background:
+        radial-gradient(600px 400px at 8% 0%, rgba(29, 78, 216, 0.28), transparent 70%),
+        radial-gradient(600px 420px at 92% 18%, rgba(2, 132, 199, 0.24), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    h1, h2, h3, h4 { margin: 0 0 .5rem; line-height: 1.22; letter-spacing: -0.02em; }
+    p { margin: 0 0 .7rem; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); }
+    .small { font-size: .84rem; }
+    .container { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 1.2rem; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(5, 10, 24, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; min-height: 68px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: .55rem; font-weight: 800; font-size: 1.18rem; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      box-shadow: 0 6px 20px rgba(47, 129, 247, 0.45);
+    }
+    .brand span.accent { color: var(--cyan); }
+    .nav-links { display: flex; gap: 1.2rem; }
+    .nav-links a { color: var(--muted); font-size: .92rem; font-weight: 500; transition: .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: .55rem; }
+    .menu-btn {
+      display: none; background: transparent; border: 1px solid var(--border);
+      border-radius: 8px; padding: .4rem .6rem; cursor: pointer;
+    }
+
+    /* Buttons & Badges */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
+      padding: .64rem 1.05rem; border-radius: 10px; border: 1px solid transparent;
+      font-weight: 600; font-size: .9rem; cursor: pointer; transition: .18s; white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-sm { padding: .42rem .8rem; font-size: .83rem; }
+    .btn-block { width: 100%; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue), #1d64ec); color: #fff;
+      box-shadow: 0 8px 22px rgba(47, 129, 247, 0.35);
+    }
+    .btn-secondary {
+      background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.35); color: #e0f2fe;
+    }
+    .btn-ghost { background: transparent; border-color: var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--border-strong); background: rgba(47, 129, 247, 0.12); }
+    .icon-btn {
+      width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
+      background: rgba(255,255,255,.04); cursor: pointer; font-size: 1rem;
+    }
+    .badge {
+      display: inline-flex; align-items: center; padding: .2rem .58rem; border-radius: 999px;
+      font-size: .72rem; font-weight: 700;
+      background: rgba(148,163,184,.14); color: var(--muted); border: 1px solid rgba(148,163,184,.2);
+    }
+    .badge-blue { background: rgba(47,129,247,.18); color: #7cc4ff; border-color: rgba(56,189,248,.32); }
+    .badge-ok { background: rgba(34,197,94,.16); color: #86efac; border-color: rgba(34,197,94,.35); }
+    .badge-warn { background: rgba(245,158,11,.16); color: #fcd34d; border-color: rgba(245,158,11,.35); }
+    .badge-comm { background: rgba(168,85,247,.16); color: #d8b4fe; border-color: rgba(168,85,247,.35); }
+    .chip {
+      padding: .26rem .66rem; border-radius: 999px; border: 1px solid var(--border);
+      background: rgba(15,26,51,.75); color: var(--muted); font-size: .78rem; cursor: pointer;
+    }
+    .chip:hover { color: var(--text); border-color: var(--border-strong); background: rgba(47,129,247,.2); }
+
+    /* Hero */
+    .hero { padding: 3.8rem 0 3rem; }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr .85fr; gap: 2rem; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: .45rem;
+      padding: .34rem .82rem; border-radius: 999px; border: 1px solid var(--border-strong);
+      background: rgba(15,26,51,.75); color: var(--cyan); font-size: .8rem; font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .hero h1 { font-size: clamp(2rem, 4.2vw, 3.3rem); font-weight: 800; margin-bottom: .9rem; }
+    .grad {
+      background: linear-gradient(90deg, #60a5fa, #38bdf8, #a5f3fc);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .search-bar {
+      display: flex; flex-wrap: wrap; gap: .5rem; padding: .5rem; margin: 1.3rem 0 .85rem;
+      background: rgba(11,19,39,.92); border: 1px solid var(--border-strong);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+    }
+    .search-bar input {
+      flex: 1 1 220px; background: transparent; border: none; outline: none; padding: .6rem .75rem;
+    }
+    .quick-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-bottom: 1.4rem; }
+    .stats {
+      display: flex; flex-wrap: wrap; gap: 1.4rem; padding-top: 1rem; border-top: 1px solid var(--border);
+    }
+    .stats strong { display: block; font-size: 1.35rem; }
+    .stats span { font-size: .78rem; color: var(--muted); }
+
+    /* Cards & Sections */
+    .section { padding: 3.6rem 0; }
+    .section-alt {
+      background: rgba(9, 17, 36, 0.62);
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .section-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
+      gap: 1rem; margin-bottom: 1.6rem;
+    }
+    .eyebrow {
+      display: inline-block; font-size: .75rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .08em; color: var(--cyan); margin-bottom: .3rem;
+    }
+    .card {
+      background: linear-gradient(180deg, var(--card), rgba(9,17,36,.96));
+      border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem;
+    }
+    .tip-card { border-color: var(--border-strong); box-shadow: var(--shadow); }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: .6rem; }
+
+    /* Grids */
+    .cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: .9rem; }
+    .cat-card {
+      text-align: left; background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.05rem; cursor: pointer; transition: .18s;
+    }
+    .cat-card:hover { transform: translateY(-2px); border-color: var(--border-strong); background: var(--card-hover); }
+    .cat-card.active { border-color: var(--cyan); background: rgba(47,129,247,.2); }
+    .cat-card h3 { font-size: .95rem; margin: .5rem 0 .25rem; }
+    .cat-card p { font-size: .8rem; color: var(--muted); margin: 0; }
+    .cat-emoji {
+      width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center;
+      background: rgba(47,129,247,.16); font-size: 1.15rem;
+    }
+
+    .solver-grid { display: grid; grid-template-columns: .95fr 1.15fr; gap: 1.2rem; align-items: start; }
+    .ai-box {
+      background: rgba(5,10,24,.6); border: 1px solid var(--border); border-radius: 10px;
+      padding: .85rem 1rem; margin-bottom: .75rem;
+    }
+    .ai-box h4 { color: var(--cyan); font-size: .9rem; margin-bottom: .4rem; }
+    .ai-box ul, .ai-box ol { margin: 0; padding-left: 1.2rem; color: var(--muted); font-size: .9rem; }
+
+    .prob-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 1rem; }
+    .prob-card {
+      display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1.15rem; transition: .18s;
+    }
+    .prob-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .badges { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .6rem; }
+    .sol-preview {
+      font-size: .82rem; color: #d3e6ff; background: rgba(47,129,247,.1);
+      border-left: 3px solid var(--cyan); padding: .55rem .7rem; border-radius: 6px; margin: .65rem 0 .9rem;
+    }
+    .prob-foot {
+      display: flex; justify-content: space-between; align-items: center; gap: .5rem;
+      padding-top: .7rem; border-top: 1px solid var(--border); font-size: .8rem; color: var(--dim);
+    }
+
+    /* Student Help */
+    .tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+    .tab-btn {
+      padding: .52rem .95rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--card); color: var(--muted); font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: linear-gradient(135deg, var(--blue), #1d64ec); color: #fff; border-color: transparent; }
+    .student-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1rem; }
+    .checklist { list-style: none; padding: 0; margin: .6rem 0 0; display: grid; gap: .55rem; }
+    .checklist li { display: flex; gap: .6rem; color: var(--muted); font-size: .9rem; align-items: flex-start; }
+    .checklist input { accent-color: var(--cyan); margin-top: .25rem; }
+
+    /* Emergency */
+    .alert-box {
+      padding: .85rem 1rem; border-radius: 10px; margin-bottom: 1rem;
+      background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.38); color: #fecaca; font-size: .9rem;
+    }
+    .em-grid { display: grid; grid-template-columns: 1.3fr .85fr; gap: 1rem; align-items: start; }
+    .helpline {
+      display: flex; justify-content: space-between; align-items: center; gap: .8rem;
+      padding: .75rem .9rem; border-radius: 10px; background: rgba(5,10,24,.55);
+      border: 1px solid var(--border); margin-bottom: .6rem;
+    }
+    .helpline .num { font-weight: 800; font-size: 1.1rem; color: #86efac; white-space: nowrap; }
+    .guide-item {
+      padding: .65rem .85rem; border-left: 3px solid var(--green);
+      background: rgba(34,197,94,.07); border-radius: 6px; margin-bottom: .55rem;
+    }
+    .ctip {
+      padding: .75rem; border-radius: 10px; background: rgba(245,158,11,.08);
+      border: 1px solid rgba(245,158,11,.25); margin-bottom: .6rem;
+    }
+
+    /* Forms */
+    .field { display: flex; flex-direction: column; gap: .3rem; margin-bottom: .8rem; }
+    .field label { font-size: .84rem; font-weight: 600; color: #d6e4ff; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    input, select, textarea {
+      width: 100%; padding: .6rem .8rem; border-radius: 9px;
+      border: 1px solid var(--border); background: rgba(5,10,24,.78); outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--cyan); }
+    textarea { resize: vertical; }
+
+    /* Footer */
+    footer {
+      background: #040814; border-top: 1px solid var(--border); padding: 2.5rem 0 1.4rem;
+    }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 1.8rem; margin-bottom: 1.5rem; }
+    footer ul { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .4rem; }
+    .link-btn { background: none; border: none; padding: 0; color: var(--muted); cursor: pointer; font-size: .9rem; }
+    .link-btn:hover, footer a:hover { color: var(--cyan); }
+
+    /* Modals & Toasts */
+    .backdrop {
+      position: fixed; inset: 0; z-index: 60; padding: 1rem; overflow-y: auto;
+      background: rgba(2, 6, 18, 0.8); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .modal {
+      width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto;
+      background: #0b1429; border: 1px solid var(--border-strong);
+      border-radius: 18px; padding: 1.4rem; box-shadow: var(--shadow);
+    }
+    .comment {
+      padding: .7rem .85rem; border-radius: 9px; background: rgba(5,10,24,.6);
+      border: 1px solid var(--border); margin-top: .55rem;
+    }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; margin-bottom: 1rem; }
+    .toasts { position: fixed; bottom: 1rem; right: 1rem; z-index: 80; display: grid; gap: .45rem; }
+    .toast {
+      padding: .65rem 1rem; border-radius: 10px; background: #0f1e3f;
+      border: 1px solid var(--border-strong); font-size: .88rem; box-shadow: var(--shadow);
+    }
+    .toast.ok { border-color: rgba(34,197,94,.55); background: #0b261c; }
+    .toast.err { border-color: rgba(239,68,68,.55); background: #2c1018; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .solver-grid, .em-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 740px) {
+      .nav-links {
+        display: none; position: absolute; top: 68px; left: 0; right: 0;
+        flex-direction: column; padding: 1rem 1.2rem;
+        background: rgba(5,10,24,.98); border-bottom: 1px solid var(--border);
+      }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: inline-flex; }
+      .two-col, .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-icon">⚡</span>
+        <span>LIFE<span class="accent">HACK</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#categories">Categories</a>
+        <a href="#ai-solver">AI Solver</a>
+        <a href="#trending">Trending</a>
+        <a href="#student-help">Student Help</a>
+        <a href="#community">Community</a>
+        <a href="#emergency">Emergency</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-sm" id="btnOpenSubmit">+ Submit</button>
+        <div id="authArea"></div>
+        <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">● Standalone Browser Edition · Saved in localStorage</div>
+          <h1>Solve everyday problems in <span class="grad">minutes, not hours.</span></h1>
+          <p class="muted" style="font-size:1.05rem;max-width:56ch;">
+            Simple, practical, and affordable solutions for students, employees, families, and beginners.
+            Search curated guides, ask the structured Problem Solver, or share fixes with the community.
+          </p>
+
+          <form class="search-bar" id="searchForm">
+            <input type="search" id="searchInput" placeholder="Search your problem (battery, exam, budget, scam, resume)..." />
+            <button type="submit" class="btn btn-secondary">Search</button>
+            <button type="button" class="btn btn-primary" id="btnHeroAi">✨ Ask AI</button>
+          </form>
+
+          <div class="quick-row">
+            <span class="small muted">Try:</span>
+            <button class="chip" data-q="battery">Battery</button>
+            <button class="chip" data-q="exam">Exams</button>
+            <button class="chip" data-q="budget">Budget</button>
+            <button class="chip" data-q="scam">OTP Scam</button>
+            <button class="chip" data-q="internship">Internship</button>
+          </div>
+
+          <div class="stats">
+            <div><strong id="statTotal">0</strong><span>Saved Guides</span></div>
+            <div><strong>10</strong><span>Categories</span></div>
+            <div><strong id="statCommunity">0</strong><span>Community Posts</span></div>
+            <div><strong id="statComments">0</strong><span>Replies</span></div>
+          </div>
+          <p class="small muted" style="margin-top:.45rem;">No fake live data: numbers reflect actual records stored in your browser.</p>
+        </div>
+
+        <aside style="display:grid;gap:1rem;">
+          <div class="card tip-card">
+            <div class="row-between" style="margin-bottom:.75rem;">
+              <span class="badge badge-blue" id="tipTopic">Daily Tip</span>
+              <div style="display:flex;gap:.35rem;">
+                <button class="icon-btn" id="prevTip" aria-label="Previous tip">&larr;</button>
+                <button class="icon-btn" id="nextTip" aria-label="Next tip">&rarr;</button>
+              </div>
+            </div>
+            <h2 id="tipTitle" style="font-size:1.18rem;"></h2>
+            <p class="muted" id="tipBody"></p>
+            <div class="row-between small muted" style="padding-top:.7rem;border-top:1px solid var(--border);">
+              <span id="tipIndex"></span>
+              <span>Daily Rotation</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="row-between">
+              <div>
+                <div class="small muted">AI Solver Mode</div>
+                <strong style="color:#fcd34d;">Demo / Offline Structured Solver</strong>
+              </div>
+              <span class="badge badge-warn">Demo</span>
+            </div>
+            <div class="row-between small" style="margin-top:.8rem;padding-top:.75rem;border-top:1px solid var(--border);">
+              <a href="#ai-solver" style="color:var(--cyan);font-weight:600;">Open AI Solver &rarr;</a>
+              <a href="#emergency" style="color:#fca5a5;font-weight:600;">Emergency Help &rarr;</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Daily Life Directory</span>
+            <h2>Popular Problem Categories</h2>
+            <p class="muted" style="margin:0;">Click any category to filter trending and recently added solutions.</p>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="btnShowAll">Show All</button>
+        </div>
+        <div class="cat-grid" id="catGrid"></div>
+      </div>
+    </section>
+
+    <!-- AI Problem Solver -->
+    <section class="section section-alt" id="ai-solver">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Structured Guidance</span>
+            <h2>AI Problem Solver</h2>
+            <p class="muted" style="margin:0;">Type your problem for an explanation, reasons, step-by-step plan, free/low-cost fixes, and prevention tips.</p>
+          </div>
+          <span class="badge badge-warn">Demo Mode · Offline Rule-Based (Single-File Edition)</span>
+        </div>
+
+        <div class="solver-grid">
+          <form class="card" id="aiForm">
+            <div class="field">
+              <label for="aiCat">Category</label>
+              <select id="aiCat"></select>
+            </div>
+            <div class="field">
+              <label for="aiInput">Describe your everyday problem</label>
+              <textarea id="aiInput" rows="5" required minlength="8" placeholder="Example: My phone battery drains very fast before evening even with light use."></textarea>
+            </div>
+            <div class="quick-row" style="margin-bottom:.9rem;">
+              <span class="small muted">Examples:</span>
+              <button type="button" class="chip" data-ai="My phone battery drains from 100% to 20% before afternoon.">Battery</button>
+              <button type="button" class="chip" data-ai="I keep forgetting topics right before my exams.">Exams</button>
+              <button type="button" class="chip" data-ai="My monthly budget runs out too early and I want to save money.">Budget</button>
+              <button type="button" class="chip" data-ai="I got an urgent SMS asking to click a KYC link and share OTP.">Scam SMS</button>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Solve My Problem</button>
+            <p class="small muted" style="margin-top:.7rem;">
+              Note: This standalone HTML file uses a built-in offline demo engine so it works immediately in Chrome without API keys or a server.
+            </p>
+          </form>
+
+          <div class="card" id="aiOutput" style="min-height:330px;">
+            <div style="text-align:center;padding:3rem 1rem;" id="aiEmpty">
+              <div style="font-size:2rem;margin-bottom:.5rem;">✨</div>
+              <h3>Your structured solution appears here</h3>
+              <p class="muted">Enter any problem on the left and click <strong>Solve My Problem</strong>.</p>
+            </div>
+            <div id="aiResult" class="hidden"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending Problems -->
+    <section class="section" id="trending">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Curated Examples · Not Live Data</span>
+            <h2>Today's Trending Problems</h2>
+            <p class="muted" style="margin:0;">Common everyday problems with clear, practical fixes.</p>
+          </div>
+          <div id="filterBar" class="hidden" style="display:flex;gap:.5rem;align-items:center;">
+            <span class="badge badge-blue" id="filterLabel"></span>
+            <button class="btn btn-ghost btn-sm" id="btnReset">Reset</button>
+          </div>
+        </div>
+        <div class="prob-grid" id="trendingGrid"></div>
+      </div>
+    </section>
+
+    <!-- Recently Added -->
+    <section class="section section-alt" id="recent">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Searchable Catalog</span>
+            <h2>Recently Added Solutions</h2>
+          </div>
+          <div style="display:flex;gap:.5rem;align-items:center;">
+            <select id="sourceFilter" style="width:auto;">
+              <option value="">All Sources</option>
+              <option value="curated">Curated Examples</option>
+              <option value="community">Community Posts</option>
+            </select>
+            <button class="btn btn-primary btn-sm" id="btnRecentSubmit">+ Add Solution</button>
+          </div>
+        </div>
+        <div class="prob-grid" id="recentGrid"></div>
+        <div id="noResults" class="card hidden" style="text-align:center;padding:2rem;">
+          <h3>No matching problems found</h3>
+          <p class="muted">Try another keyword or use the AI Problem Solver.</p>
+          <button class="btn btn-primary btn-sm" id="btnAskFromEmpty">Ask AI Instead</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Help -->
+    <section class="section" id="student-help">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">For Students &amp; Beginners</span>
+            <h2>Student Help Section</h2>
+            <p class="muted" style="margin:0;">Interactive study plans, exam tips, programming help, internship guidance, and career roadmaps.</p>
+          </div>
+        </div>
+        <div class="tabs" id="studentTabs"></div>
+        <div id="studentPanel"></div>
+      </div>
+    </section>
+
+    <!-- Community -->
+    <section class="section section-alt" id="community">
+      <div class="container">
+        <div class="card row-between" style="flex-wrap:wrap;margin-bottom:1.4rem;border-color:var(--border-strong);background:linear-gradient(135deg,rgba(29,78,216,.24),rgba(11,19,39,.95));">
+          <div>
+            <span class="eyebrow">Community Problem Sharing</span>
+            <h2>Have a real-world problem? Share it here.</h2>
+            <p class="muted" style="margin:0;max-width:60ch;">Posts, comments, and upvotes are saved automatically in your browser's localStorage.</p>
+          </div>
+          <button class="btn btn-primary" id="btnCommSubmit">Submit a Problem</button>
+        </div>
+        <div class="prob-grid" id="communityGrid"></div>
+      </div>
+    </section>
+
+    <!-- Emergency Help -->
+    <section class="section" id="emergency">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" style="color:#fca5a5;">Safety First</span>
+            <h2>Emergency Help &amp; Safety Guidance</h2>
+            <p class="muted" style="margin:0;">Verified general reference numbers are clearly separated from unverified community tips.</p>
+          </div>
+        </div>
+        <div class="alert-box">
+          <strong>Important:</strong> General reference information only. Emergency numbers vary by region and carrier—always confirm the official emergency number for your location.
+        </div>
+        <div class="em-grid">
+          <div class="card" style="border-color:rgba(34,197,94,.35);">
+            <span class="badge badge-ok">Verified Reference Info</span>
+            <h3 style="margin-top:.5rem;">Emergency Helplines</h3>
+            <div id="emNumbers"></div>
+            <h4 style="margin-top:1rem;">Immediate Safety Guidance</h4>
+            <div id="emGuidance"></div>
+          </div>
+          <div class="card" style="border-color:rgba(245,158,11,.35);">
+            <span class="badge badge-warn">Community Suggestions · Unverified</span>
+            <h3 style="margin-top:.5rem;">User Preparedness Tips</h3>
+            <p class="small muted">Everyday preparedness ideas shared as examples—rely on official services during emergencies.</p>
+            <div id="emCommunity"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:.6rem;">
+            <span class="brand-icon">⚡</span><span>LIFE<span class="accent">HACK</span></span>
+          </div>
+          <p class="small muted">Everyday Problem Solver — practical, affordable solutions running smoothly as a single HTML file in Chrome.</p>
+        </div>
+        <div>
+          <h4>Sections</h4>
+          <ul>
+            <li><a href="#categories">Categories</a></li>
+            <li><a href="#ai-solver">AI Problem Solver</a></li>
+            <li><a href="#student-help">Student Help</a></li>
+            <li><a href="#community">Community</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Info</h4>
+          <ul>
+            <li><button class="link-btn" data-info="about">About</button></li>
+            <li><button class="link-btn" data-info="contact">Contact</button></li>
+            <li><button class="link-btn" data-info="privacy">Privacy Policy</button></li>
+            <li><a href="#emergency">Emergency Help</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="row-between small muted" style="padding-top:1rem;border-top:1px solid var(--border);flex-wrap:wrap;">
+        <span>&copy; 2026 LIFEHACK – Everyday Problem Solver.</span>
+        <span>Demo AI &amp; localStorage edition · No fake live metrics.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detail Modal -->
+  <div class="backdrop hidden" id="detailModal">
+    <div class="modal" style="max-width:700px;">
+      <div class="row-between" style="align-items:flex-start;margin-bottom:.7rem;">
+        <div class="badges" id="dBadges"></div>
+        <button class="icon-btn" data-close="detailModal">&times;</button>
+      </div>
+      <h2 id="dTitle"></h2>
+      <p class="small muted" id="dMeta"></p>
+      <div class="ai-box"><h4>Problem Description</h4><p id="dDesc" style="margin:0;color:var(--muted);"></p></div>
+      <div class="ai-box" style="border-color:var(--border-strong);background:rgba(47,129,247,.1);">
+        <h4>Practical Solution</h4><p id="dSol" style="margin:0;"></p>
+      </div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem;">
+        <button class="btn btn-secondary btn-sm" id="dUpvoteBtn">▲ Helpful (<span id="dUpvotes">0</span>)</button>
+        <button class="btn btn-ghost btn-sm" id="dAskAiBtn">Expand with AI Solver</button>
+      </div>
+      <h4>Comments &amp; Solutions (<span id="dCommentCount">0</span>)</h4>
+      <form id="commentForm" style="margin:.6rem 0;">
+        <div class="field"><input id="cAuthor" placeholder="Your name (optional)" maxlength="40" /></div>
+        <div class="field"><textarea id="cBody" rows="2" required minlength="4" placeholder="Share your fix or experience..."></textarea></div>
+        <button class="btn btn-primary btn-sm" type="submit">Post Comment</button>
+      </form>
+      <div id="dComments"></div>
+    </div>
+  </div>
+
+  <!-- Submit Modal -->
+  <div class="backdrop hidden" id="submitModal">
+    <div class="modal">
+      <div class="row-between" style="margin-bottom:.9rem;">
+        <h2>Submit an Everyday Problem</h2>
+        <button class="icon-btn" data-close="submitModal">&times;</button>
+      </div>
+      <form id="submitForm">
+        <div class="field"><label>Title *</label><input id="sTitle" required minlength="5" placeholder="e.g., Wi-Fi keeps dropping during classes" /></div>
+        <div class="two-col">
+          <div class="field"><label>Category *</label><select id="sCat"></select></div>
+          <div class="field"><label>Cost</label><select id="sCost"><option>Free</option><option>Low-Cost</option><option>Paid</option></select></div>
+        </div>
+        <div class="field"><label>Your Name (optional)</label><input id="sAuthor" placeholder="Student / Contributor" /></div>
+        <div class="field"><label>Problem Description *</label><textarea id="sDesc" rows="3" required minlength="12"></textarea></div>
+        <div class="field"><label>Suggested Solution (optional)</label><textarea id="sSol" rows="3" placeholder="Leave blank to ask the community"></textarea></div>
+        <button type="submit" class="btn btn-primary btn-block">Publish Problem</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div class="backdrop hidden" id="authModal">
+    <div class="modal" style="max-width:420px;">
+      <div class="row-between" style="margin-bottom:.9rem;">
+        <h2 id="authTitle">Demo Log In</h2>
+        <button class="icon-btn" data-close="authModal">&times;</button>
+      </div>
+      <div class="auth-tabs">
+        <button type="button" class="tab-btn active" data-auth="login">Log In</button>
+        <button type="button" class="tab-btn" data-auth="register">Register</button>
+      </div>
+      <form id="authForm">
+        <div class="field hidden" id="aNameWrap"><label>Full Name</label><input id="aName" placeholder="Your name" /></div>
+        <div class="field"><label>Email</label><input id="aEmail" type="email" required placeholder="you@example.com" /></div>
+        <div class="field"><label>Password</label><input id="aPass" type="password" required minlength="6" placeholder="Min 6 characters" /></div>
+        <button class="btn btn-primary btn-block" id="authSubmit">Log In</button>
+        <p class="small muted" style="text-align:center;margin-top:.7rem;">
+          Demo mode: accounts are stored locally in this browser only (for real production auth, use the Flask + SQLite backend).
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Info Modal -->
+  <div class="backdrop hidden" id="infoModal">
+    <div class="modal" style="max-width:460px;">
+      <div class="row-between" style="margin-bottom:.8rem;">
+        <h2 id="infoTitle"></h2>
+        <button class="icon-btn" data-close="infoModal">&times;</button>
+      </div>
+      <div id="infoBody" class="muted"></div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+
+  <script>
+    const KEYS = { problems: "lh_problems_v1", users: "lh_users_v1", user: "lh_current_user_v1" };
+
+    const CATEGORIES = [
+      { id: "education", name: "Education and Student Problems", short: "Education", icon: "📚", desc: "Study habits, exam prep, notes, and tough concepts." },
+      { id: "technology", name: "Technology and Mobile Problems", short: "Technology", icon: "📱", desc: "Slow phones, battery drain, Wi-Fi, and laptop fixes." },
+      { id: "career", name: "Career and Internship Problems", short: "Career", icon: "💼", desc: "Resumes, interviews, internships, and career switches." },
+      { id: "money", name: "Money Saving and Budget Problems", short: "Money & Budget", icon: "💰", desc: "Simple budgets, cutting subscriptions, and saving goals." },
+      { id: "health", name: "Health and Fitness", short: "Health", icon: "💪", desc: "Movement, desk posture, sleep routines, and nutrition." },
+      { id: "transportation", name: "Transportation Problems", short: "Transportation", icon: "🚌", desc: "Commutes, fuel savings, transit, and vehicle upkeep." },
+      { id: "cyber-safety", name: "Internet and Cyber Safety", short: "Cyber Safety", icon: "🛡️", desc: "Scams, passwords, 2FA, and online privacy." },
+      { id: "time-management", name: "Time Management", short: "Time", icon: "⏱️", desc: "Focus, stopping doomscrolling, and daily planning." },
+      { id: "environment", name: "Environment and Pollution", short: "Environment", icon: "🌱", desc: "Reducing waste, cleaner air, and energy savings." },
+      { id: "mental-wellness", name: "Mental Wellness", short: "Wellness", icon: "☀️", desc: "Stress resets, burnout care, and healthy boundaries." }
+    ];
+
+    const TIPS = [
+      { topic: "Technology", title: "Restart your phone and router weekly", body: "A quick reboot clears cached memory and solves many random slowdowns for free." },
+      { topic: "Money", title: "Use the 48-hour rule before buying", body: "Wait two days on non-essential purchases. Most impulse urges disappear." },
+      { topic: "Education", title: "Use active recall, not just highlighting", body: "Close your book and write 3 key points from memory after each page." },
+      { topic: "Productivity", title: "Finish 1 priority before social apps", body: "Protect your first 45 focused minutes before checking feeds or chat groups." },
+      { topic: "Safety", title: "Enable app-based 2FA on email & bank", body: "Authenticator apps are safer than SMS codes and take 2 minutes to set up." },
+      { topic: "Health", title: "Follow the 20-20-20 screen rule", body: "Every 20 minutes, look 20 feet away for 20 seconds to ease eye strain." }
+    ];
+
+    const SEED_PROBLEMS = [
+      { id: 1, title: "Phone Battery Draining Before Evening", category: "technology", cost: "Free", source: "curated", trending: true, author: "LIFEHACK Seed Example", date: "2026-12-01", upvotes: 0, votedBy: [], desc: "Battery drops from 100% to 20% by afternoon even with normal calling and browsing.", sol: "1. Restrict top 2 background drain apps in Battery settings. 2. Lower screen timeout to 30s and turn off Always-On Display. 3. Toggle Airplane Mode briefly in weak-signal areas. 4. Keep charge between 20%–80% when convenient.", comments: [] },
+      { id: 2, title: "Monthly Budget Runs Out Early", category: "money", cost: "Free", source: "curated", trending: true, author: "LIFEHACK Seed Example", date: "2026-12-02", upvotes: 0, votedBy: [], desc: "Unclear where cash goes due to food orders, unused subscriptions, and small impulse buys.", sol: "1. Check last month's statement and split into Needs, Wants, Subscriptions. 2. Cancel anything unused for 30 days. 3. Use a simple 50/30/20 split. 4. Move savings automatically on payday.", comments: [] },
+      { id: 3, title: "Forgetting Topics Right Before Exams", category: "education", cost: "Free", source: "curated", trending: true, author: "LIFEHACK Seed Example", date: "2026-12-03", upvotes: 0, votedBy: [], desc: "Re-reading and highlighting for hours, only to blank out during timed tests.", sol: "1. Switch to active recall (write key points with notes closed). 2. Solve past papers early to spot high-weight topics. 3. Study in 25–45 min blocks with screen-free breaks. 4. Review weak cards on Day 1, 3, and 7.", comments: [] },
+      { id: 4, title: "Spotting Fake OTP or KYC Scam Messages", category: "cyber-safety", cost: "Free", source: "curated", trending: true, author: "LIFEHACK Seed Example", date: "2026-12-04", upvotes: 0, votedBy: [], desc: "Urgent SMS or WhatsApp messages push you to click a link or share an OTP.", sol: "1. Never click urgent KYC/payment links inside SMS or chat—open the official app directly. 2. Real banks never ask for OTPs or screen-sharing apps. 3. Hang up and dial the official number yourself. 4. Report fraud via official cyber crime channels.", comments: [] },
+      { id: 5, title: "No Replies to Internship Applications", category: "career", cost: "Free", source: "curated", trending: true, author: "LIFEHACK Seed Example", date: "2026-12-05", upvotes: 0, votedBy: [], desc: "Sending the same generic resume to 50+ listings with zero interview calls.", sol: "1. Keep your resume to 1 clean page with measurable outcomes. 2. Link 2 small working projects matching the target role. 3. Tailor your top 3 bullets to each listing. 4. Send short polite outreach referencing specific work.", comments: [] },
+      { id: 6, title: "Doomscrolling Destroying Focus & Sleep", category: "time-management", cost: "Free", source: "curated", trending: true, author: "LIFEHACK Seed Example", date: "2026-12-06", upvotes: 0, votedBy: [], desc: "Opening the phone for '2 minutes' turns into an hour of short videos late at night.", sol: "1. Enable grayscale mode at bedtime. 2. Hide distracting apps inside a folder with app timers. 3. Charge your phone outside arm's reach of bed. 4. Replace it with a book or glass of water.", comments: [] },
+      { id: 7, title: "Neck & Back Stiffness From Laptop Work", category: "health", cost: "Low-Cost", source: "curated", trending: false, author: "LIFEHACK Seed Example", date: "2026-12-07", upvotes: 0, votedBy: [], desc: "Hunching over a low screen causes shoulder tension and lower-back aches.", sol: "1. Prop your laptop on books so the screen sits near eye level. 2. Keep feet flat on the floor. 3. Stand and stretch for 2 minutes every 50 minutes. 4. Do light chest openers after work.", comments: [] },
+      { id: 8, title: "Daily Commute Costs Too Much", category: "transportation", cost: "Free", source: "curated", trending: false, author: "LIFEHACK Seed Example", date: "2026-12-08", upvotes: 0, votedBy: [], desc: "Surge pricing and heavy traffic drain money and time every week.", sol: "1. Compare monthly transit passes against daily tickets. 2. Shift departure by 15–20 minutes if flexible. 3. Keep tires inflated properly for fuel savings. 4. Carpool with trusted classmates or coworkers.", comments: [] }
+    ];
+
+    const STUDENT = {
+      "study-plans": { title: "Study Plans", cards: [
+        { h: "4-Week Exam Plan", s: ["Week 1: Color-code syllabus topics Red (weak), Amber, Green.", "Week 2: Spend 70% of time on Red topics in 25-min blocks.", "Week 3: Timed past papers + log recurring mistakes.", "Week 4: Review error log and flashcards—sleep well."] },
+        { h: "2-Hour Daily Routine", s: ["0–15m: Water, snack, put phone in another room.", "15–60m: Toughest subject first.", "60–70m: Stretch/walk break (no short videos).", "70–120m: Practice problems + tomorrow's top 2 goals."] }
+      ]},
+      "exam-prep": { title: "Exam Prep", cards: [
+        { h: "Memory Boosters", s: ["Teach the topic out loud in simple words (Feynman method).", "Space reviews: Day 1, Day 3, Day 7, Day 14.", "Practice under real exam timing with closed notes."] },
+        { h: "Exam Day Checklist", s: ["Scan the paper in 3 minutes and start with sure-shot questions.", "Budget minutes per mark so you finish on time.", "Keep 5–10 min at the end to verify signs and units."] }
+      ]},
+      "programming": { title: "Programming", cards: [
+        { h: "5-Step Debugging", s: ["Read the exact error message and line number first.", "Shrink the input to reproduce the bug cleanly.", "Print values right before the failing line.", "Search the error text without project-specific names.", "Write the fix in a personal bug log."] },
+        { h: "Starter Project Path", s: ["Learn variables, loops, functions, dicts, and files.", "Build 3 mini apps: To-Do CLI, Expense Tracker, API fetcher.", "Use Git commits early to save progress."] }
+      ]},
+      "internships": { title: "Internships", cards: [
+        { h: "No Experience Strategy", s: ["Ship 2–3 small working projects with screenshots & READMEs.", "Fit your resume on 1 clean page with quantified bullets.", "Tailor keywords to every role you apply for."] },
+        { h: "Interview Prep", s: ["Prepare 3 STAR stories (Situation, Task, Action, Result).", "Know every line and trade-off of your listed projects.", "Prepare 2 thoughtful questions for the interviewer."] }
+      ]},
+      "roadmaps": { title: "Career Roadmaps", cards: [
+        { h: "Web Developer Roadmap", s: ["Weeks 1–4: HTML5, responsive CSS3, Git.", "Weeks 5–8: JavaScript DOM, fetch API, async/await.", "Weeks 9–12: Python Flask/FastAPI or Node + SQLite.", "Weeks 13–16: Deploy portfolio project and apply weekly."] },
+        { h: "Data Analyst Roadmap", s: ["Spreadsheets: pivot tables, lookups, cleaning.", "SQL: SELECT, JOIN, GROUP BY, window functions.", "Python pandas + charts + 2 public case studies."] }
+      ]}
+    };
+
+    const EMERGENCY = {
+      numbers: [
+        ["India", "National Emergency (Police, Fire, Medical)", "112"],
+        ["India", "Ambulance / Medical", "108 / 102"],
+        ["India", "Cyber Crime Helpline", "1930"],
+        ["India", "Women Helpline", "181"],
+        ["US & Canada", "Emergency (Crisis Line: 988)", "911"],
+        ["UK", "Emergency / Urgent Medical", "999 / 111"],
+        ["EU", "European Emergency Number", "112"]
+      ],
+      guidance: [
+        ["Immediate Threat", "Call your local emergency number first. Give exact location and stay on the line."],
+        ["Online Bank Fraud", "Call the official number on the back of your card to freeze accounts immediately. Never share OTPs."],
+        ["Gas Leak / Fire", "Evacuate first without flipping switches, then call emergency services from a safe spot."]
+      ],
+      community: [
+        ["Add ICE (In Case of Emergency) info to your phone lock screen", "Community tip — check your phone's built-in Medical ID settings."],
+        ["Keep copies of ID, a power bank, and basic first-aid items together", "Community tip — adjust supplies to local weather risks."],
+        ["Pick an out-of-area family check-in contact", "Community tip — useful if local networks are congested."]
+      ]
+    };
+
+    const INFO = {
+      about: ["About LIFEHACK", "<p><strong>LIFEHACK – Everyday Problem Solver</strong> gives students, employees, families, and beginners practical, affordable step-by-step solutions.</p><p>This standalone edition stores data in your browser's localStorage and clearly labels Demo AI mode and seed examples.</p>"],
+      contact: ["Contact & Feedback", "<p>Replace this placeholder with your real support email before launching publicly. Use <strong>+ Submit</strong> to share new problems and fixes.</p><p>In emergencies, never use a web form—call your local emergency number immediately.</p>"],
+      privacy: ["Privacy Policy (Local Demo)", "<p>Everything in this standalone HTML file stays inside your browser's <code>localStorage</code>. Nothing is sent to an external server.</p><p>Do not store real passwords or sensitive personal information in local demo accounts.</p>"]
+    };
+
+    const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+    const loadJSON = (k, fallback) => { try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch { return fallback; } };
+    const saveJSON = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+    let problems = loadJSON(KEYS.problems, null);
+    if (!problems) { problems = SEED_PROBLEMS; saveJSON(KEYS.problems, problems); }
+    let users = loadJSON(KEYS.users, []);
+    let currentUser = loadJSON(KEYS.user, null);
+    let activeCat = "", query = "", sourceFilter = "", activeStudentTab = "study-plans", authMode = "login", activeProbId = null;
+    let tipIdx = Math.floor((Date.now() / 86400000)) % TIPS.length;
+
+    const toast = (msg, cls = "") => {
+      const el = document.createElement("div");
+      el.className = `toast ${cls}`; el.textContent = msg;
+      document.getElementById("toasts").appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    };
+
+    const openModal = (id) => document.getElementById(id).classList.remove("hidden");
+    const closeModal = (id) => document.getElementById(id).classList.add("hidden");
+
+    function renderStats() {
+      document.getElementById("statTotal").textContent = problems.length;
+      document.getElementById("statCommunity").textContent = problems.filter(p => p.source === "community").length;
+      document.getElementById("statComments").textContent = problems.reduce((s, p) => s + (p.comments?.length || 0), 0);
+    }
+
+    function renderAuth() {
+      const box = document.getElementById("authArea");
+      if (currentUser) {
+        box.innerHTML = `<span class="badge badge-blue" style="padding:.4rem .7rem;">${esc(currentUser.name)}</span> <button class="btn btn-ghost btn-sm" id="logoutBtn">Log Out</button>`;
+        document.getElementById("logoutBtn").onclick = () => {
+          currentUser = null; localStorage.removeItem(KEYS.user); renderAuth(); toast("Logged out");
+        };
+      } else {
+        box.innerHTML = `<button class="btn btn-primary btn-sm" id="loginBtn">Log In</button>`;
+        document.getElementById("loginBtn").onclick = () => openAuth("login");
+      }
+    }
+
+    function renderTip() {
+      const t = TIPS[tipIdx];
+      document.getElementById("tipTopic").textContent = `Daily Tip · ${t.topic}`;
+      document.getElementById("tipTitle").textContent = t.title;
+      document.getElementById("tipBody").textContent = t.body;
+      document.getElementById("tipIndex").textContent = `Tip ${tipIdx + 1} of ${TIPS.length}`;
+    }
+
+    function renderCategories() {
+      const grid = document.getElementById("catGrid");
+      grid.innerHTML = CATEGORIES.map(c => {
+        const cnt = problems.filter(p => p.category === c.id).length;
+        return `<button type="button" class="cat-card ${activeCat === c.id ? "active" : ""}" data-cat="${c.id}">
+          <div class="row-between"><span class="cat-emoji">${c.icon}</span><span class="badge">${cnt}</span></div>
+          <h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p>
+        </button>`;
+      }).join("");
+      grid.querySelectorAll(".cat-card").forEach(b => b.onclick = () => {
+        activeCat = activeCat === b.dataset.cat ? "" : b.dataset.cat;
+        renderCategories(); renderProblems();
+        document.getElementById("trending").scrollIntoView({ behavior: "smooth" });
+      });
+
+      const opts = CATEGORIES.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
+      document.getElementById("aiCat").innerHTML = opts;
+      document.getElementById("sCat").innerHTML = opts;
+    }
+
+    function cardHtml(p) {
+      const cat = CATEGORIES.find(c => c.id === p.category)?.short || p.category;
+      const preview = p.sol.length > 140 ? p.sol.slice(0, 140) + "…" : p.sol;
+      return `<article class="prob-card">
+        <div>
+          <div class="badges">
+            <span class="badge">${esc(cat)}</span>
+            <span class="badge ${p.source === "community" ? "badge-comm" : "badge-blue"}">${p.source === "community" ? "Community" : "Curated Example"}</span>
+            <span class="badge">${esc(p.cost)}</span>
+          </div>
+          <h3 style="font-size:1.05rem;">${esc(p.title)}</h3>
+          <p class="small muted">${esc(p.desc)}</p>
+          <div class="sol-preview">${esc(preview)}</div>
+        </div>
+        <div class="prob-foot">
+          <span>${p.comments?.length || 0} replies · ▲ ${p.upvotes || 0}</span>
+          <button class="btn btn-secondary btn-sm" data-open="${p.id}">View Solution</button>
+        </div>
+      </article>`;
+    }
+
+    function matchProb(p) {
+      if (activeCat && p.category !== activeCat) return false;
+      if (query) {
+        const hay = `${p.title} ${p.desc} ${p.sol} ${p.category}`.toLowerCase();
+        if (!hay.includes(query.toLowerCase())) return false;
+      }
+      return true;
+    }
+
+    function bindCards(el) {
+      el.querySelectorAll("[data-open]").forEach(b => b.onclick = () => openDetail(Number(b.dataset.open)));
+    }
+
+    function renderProblems() {
+      const parts = [];
+      if (activeCat) parts.push(`Category: ${CATEGORIES.find(c => c.id === activeCat)?.short}`);
+      if (query) parts.push(`Search: "${query}"`);
+      const bar = document.getElementById("filterBar");
+      if (parts.length) { bar.classList.remove("hidden"); document.getElementById("filterLabel").textContent = parts.join(" · "); }
+      else bar.classList.add("hidden");
+
+      const trending = problems.filter(p => p.trending && matchProb(p));
+      const tg = document.getElementById("trendingGrid");
+      tg.innerHTML = trending.length ? trending.map(cardHtml).join("") : `<div class="card muted">No trending examples match this filter.</div>`;
+      bindCards(tg);
+
+      const recent = problems.filter(p => matchProb(p) && (!sourceFilter || p.source === sourceFilter));
+      const rg = document.getElementById("recentGrid");
+      const empty = document.getElementById("noResults");
+      if (!recent.length) { rg.innerHTML = ""; empty.classList.remove("hidden"); }
+      else { empty.classList.add("hidden"); rg.innerHTML = recent.map(cardHtml).join(""); bindCards(rg); }
+
+      const comm = problems.filter(p => p.source === "community");
+      const cg = document.getElementById("communityGrid");
+      cg.innerHTML = comm.length ? comm.map(cardHtml).join("") : `<div class="card muted">No community posts yet. Click <strong>Submit a Problem</strong> above to add the first one!</div>`;
+      bindCards(cg);
+
+      renderStats();
+    }
+
+    function renderStudent() {
+      const tabs = document.getElementById("studentTabs");
+      tabs.innerHTML = Object.keys(STUDENT).map(k => `<button class="tab-btn ${k === activeStudentTab ? "active" : ""}" data-tab="${k}">${STUDENT[k].title}</button>`).join("");
+      tabs.querySelectorAll(".tab-btn").forEach(b => b.onclick = () => { activeStudentTab = b.dataset.tab; renderStudent(); });
+      const active = STUDENT[activeStudentTab];
+      document.getElementById("studentPanel").innerHTML = `<div class="student-grid">${active.cards.map(c => `
+        <div class="card">
+          <h4 style="color:var(--cyan);">${esc(c.h)}</h4>
+          <ul class="checklist">${c.s.map(step => `<li><input type="checkbox" /><span>${esc(step)}</span></li>`).join("")}</ul>
+        </div>`).join("")}</div>`;
+    }
+
+    function renderEmergency() {
+      document.getElementById("emNumbers").innerHTML = EMERGENCY.numbers.map(n =>
+        `<div class="helpline"><div><strong>${esc(n[0])}</strong><div class="small muted">${esc(n[1])}</div></div><span class="num">${esc(n[2])}</span></div>`
+      ).join("");
+      document.getElementById("emGuidance").innerHTML = EMERGENCY.guidance.map(g =>
+        `<div class="guide-item"><strong>${esc(g[0])}</strong><div class="small muted">${esc(g[1])}</div></div>`
+      ).join("");
+      document.getElementById("emCommunity").innerHTML = EMERGENCY.community.map(c =>
+        `<div class="ctip"><strong>${esc(c[0])}</strong><div class="small muted">${esc(c[1])}</div></div>`
+      ).join("");
+    }
+
+    function demoSolve(text, catId) {
+      const l = text.toLowerCase();
+      if (/battery|phone|laptop|wifi|slow|storage|app/.test(l)) return {
+        exp: "Device slowdowns and battery drain usually come from background apps, low storage, or weak network signals.",
+        reasons: ["Background apps using CPU/battery", "Low free storage slowing cache", "Pending OS or router updates", "Weak signal forcing wireless hunting"],
+        steps: ["Restart your device and router.", "Restrict the top 2 background drain apps in settings.", "Free at least 10–15% storage.", "Install official OS/app updates.", "Test on another network or Safe Mode."],
+        cost: ["Use built-in storage/battery tools (free)", "Switch to lightweight web versions", "Back up photos to a PC folder before clearing"],
+        prev: ["Reboot once a week", "Avoid unknown APK downloads", "Use auto screen brightness"]
+      };
+      if (/money|budget|save|salary|rent|spend|debt/.test(l)) return {
+        exp: "Running out of money usually comes from unmonitored small recurring charges rather than one big expense.",
+        reasons: ["Forgotten subscriptions", "No split between essentials and wants", "Impulse buying triggers", "No weekly spending cap"],
+        steps: ["List income minus fixed essentials.", "Highlight non-essential charges from the last 30 days.", "Cancel subscriptions unused in 2–4 weeks.", "Set a weekly cap for food and outings.", "Auto-save a small fixed amount on payday."],
+        cost: ["Track spending in a free sheet or notebook", "Cook simple batch meals", "Use the 48-hour buy rule"],
+        prev: ["Mute shopping app push alerts", "Review bank debits on the 1st of each month", "Build a starter emergency cushion"]
+      };
+      if (/exam|study|memory|syllabus|grade|college|school/.test(l)) return {
+        exp: "Forgetting material usually comes from passive re-reading instead of active recall and spaced practice.",
+        reasons: ["Highlighting creates false confidence", "Oversized study marathons", "Phone distractions", "Late practice testing"],
+        steps: ["Split syllabus into Weak, Medium, Strong topics.", "Study 1 Weak topic for 25–30 min phone-free.", "Close notes and write 3–5 points from memory.", "Solve 2–3 real exam questions right away.", "Review weak points on Day 1, 3, and 7."],
+        cost: ["Use free past exam papers & library books", "Make paper flashcards", "Do 30-min quiet check-ins with a friend"],
+        prev: ["Review class notes for 10 min the same evening", "Sleep 7–8 hours before exams", "Start timed mocks 1 week early"]
+      };
+      if (/scam|otp|fraud|kyc|hack|phish|link|password/.test(l)) return {
+        exp: "Scams exploit urgency and reused passwords to push quick mistakes before you verify the source.",
+        reasons: ["Look-alike SMS/email links", "Reused passwords across sites", "No two-factor authentication (2FA)", "Unknown app permissions"],
+        steps: ["Stop clicking or replying immediately.", "Change affected passwords from a clean device.", "Turn on app-based 2FA and sign out unknown sessions.", "Call your bank's official card number if money may be exposed.", "Report fraud to official cyber crime helplines (e.g. 1930 in India)."],
+        cost: ["Free password manager tier", "Free authenticator app", "Built-in browser safe browsing"],
+        prev: ["Never share OTPs or PINs", "Verify requests on official apps directly", "Audit app permissions quarterly"]
+      };
+      const catName = CATEGORIES.find(c => c.id === catId)?.name || "Everyday Life";
+      return {
+        exp: `This is a practical challenge in ${catName}. Narrow the root cause and test one small, reversible fix first.`,
+        reasons: ["No repeatable checklist yet", "Small hidden friction making it harder", "Trying to fix everything at once", "No simple way to track improvement"],
+        steps: ["Write the exact problem in 1 sentence.", "Notice what happens right before it occurs.", "Test one low-cost reversible change for 3–5 days.", "Measure time, money, or stress saved.", "Keep what works and ask the community for more ideas."],
+        cost: ["Check free official manuals and guides first", "Borrow tools before buying", "Use a simple paper or phone notes checklist"],
+        prev: ["Do a 10-min weekly review", "Write down working fixes for next time", "Ask qualified pros for medical/legal/safety risks"]
+      };
+    }
+
+    function openDetail(id) {
+      const p = problems.find(x => x.id === id);
+      if (!p) return;
+      activeProbId = id;
+      const cat = CATEGORIES.find(c => c.id === p.category)?.name || p.category;
+      document.getElementById("dBadges").innerHTML = `<span class="badge">${esc(cat)}</span><span class="badge ${p.source === "community" ? "badge-comm" : "badge-blue"}">${p.source === "community" ? "Community" : "Curated Example"}</span><span class="badge">${esc(p.cost)}</span>`;
+      document.getElementById("dTitle").textContent = p.title;
+      document.getElementById("dMeta").textContent = `By ${p.author} · ${p.date}`;
+      document.getElementById("dDesc").textContent = p.desc;
+      document.getElementById("dSol").textContent = p.sol;
+      document.getElementById("dUpvotes").textContent = p.upvotes || 0;
+      document.getElementById("dCommentCount").textContent = p.comments?.length || 0;
+      document.getElementById("cAuthor").value = currentUser ? currentUser.name : "";
+      document.getElementById("dComments").innerHTML = (p.comments || []).length
+        ? p.comments.map(c => `<div class="comment"><div class="row-between small muted"><strong style="color:var(--text);">${esc(c.author)}</strong><span>${esc(c.date)}</span></div><div class="small muted">${esc(c.body)}</div></div>`).join("")
+        : `<p class="small muted">No comments yet. Share a helpful tip above!</p>`;
+      document.getElementById("dAskAiBtn").onclick = () => {
+        closeModal("detailModal");
+        document.getElementById("aiCat").value = p.category;
+        document.getElementById("aiInput").value = `${p.title}. ${p.desc}`;
+        document.getElementById("ai-solver").scrollIntoView({ behavior: "smooth" });
+      };
+      openModal("detailModal");
+    }
+
+    function openAuth(mode) {
+      authMode = mode;
+      document.getElementById("authTitle").textContent = mode === "register" ? "Create Demo Account" : "Demo Log In";
+      document.getElementById("authSubmit").textContent = mode === "register" ? "Register" : "Log In";
+      document.getElementById("aNameWrap").classList.toggle("hidden", mode !== "register");
+      document.getElementById("aName").required = mode === "register";
+      document.querySelectorAll("[data-auth]").forEach(t => t.classList.toggle("active", t.dataset.auth === mode));
+      openModal("authModal");
+    }
+
+    // Event bindings
+    document.getElementById("menuBtn").onclick = () => document.getElementById("navLinks").classList.toggle("open");
+    document.querySelectorAll("#navLinks a").forEach(a => a.onclick = () => document.getElementById("navLinks").classList.remove("open"));
+    document.getElementById("prevTip").onclick = () => { tipIdx = (tipIdx - 1 + TIPS.length) % TIPS.length; renderTip(); };
+    document.getElementById("nextTip").onclick = () => { tipIdx = (tipIdx + 1) % TIPS.length; renderTip(); };
+
+    document.getElementById("searchForm").onsubmit = (e) => {
+      e.preventDefault(); query = document.getElementById("searchInput").value.trim();
+      renderProblems(); document.getElementById("trending").scrollIntoView({ behavior: "smooth" });
+    };
+    document.getElementById("searchInput").oninput = (e) => {
+      if (!e.target.value.trim()) { query = ""; renderProblems(); }
+    };
+    document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => {
+      query = b.dataset.q; document.getElementById("searchInput").value = query;
+      renderProblems(); document.getElementById("trending").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("btnHeroAi").onclick = () => {
+      const q = document.getElementById("searchInput").value.trim();
+      if (q) document.getElementById("aiInput").value = q;
+      document.getElementById("ai-solver").scrollIntoView({ behavior: "smooth" });
+    };
+    document.getElementById("btnAskFromEmpty").onclick = () => {
+      document.getElementById("aiInput").value = query;
+      document.getElementById("ai-solver").scrollIntoView({ behavior: "smooth" });
+    };
+    document.querySelectorAll("[data-ai]").forEach(b => b.onclick = () => document.getElementById("aiInput").value = b.dataset.ai);
+
+    document.getElementById("btnShowAll").onclick = () => { activeCat = ""; renderCategories(); renderProblems(); };
+    document.getElementById("btnReset").onclick = () => {
+      activeCat = ""; query = ""; sourceFilter = "";
+      document.getElementById("searchInput").value = ""; document.getElementById("sourceFilter").value = "";
+      renderCategories(); renderProblems();
+    };
+    document.getElementById("sourceFilter").onchange = (e) => { sourceFilter = e.target.value; renderProblems(); };
+
+    document.getElementById("aiForm").onsubmit = (e) => {
+      e.preventDefault();
+      const text = document.getElementById("aiInput").value.trim();
+      const cat = document.getElementById("aiCat").value;
+      const r = demoSolve(text, cat);
+      document.getElementById("aiEmpty").classList.add("hidden");
+      const out = document.getElementById("aiResult"); out.classList.remove("hidden");
+      const li = (arr, ol) => `<${ol ? "ol" : "ul"}>${arr.map(x => `<li>${esc(x)}</li>`).join("")}</${ol ? "ol" : "ul"}>`;
+      out.innerHTML = `
+        <div class="row-between" style="margin-bottom:.8rem;padding-bottom:.6rem;border-bottom:1px solid var(--border);flex-wrap:wrap;">
+          <span class="badge badge-warn">Demo Mode · Offline Rule-Based Solver</span>
+          <span class="small muted">${esc(CATEGORIES.find(c => c.id === cat)?.short || "")}</span>
+        </div>
+        <div class="ai-box"><h4>1. Problem Explanation</h4><p class="small muted" style="margin:0;">${esc(r.exp)}</p></div>
+        <div class="ai-box"><h4>2. Possible Reasons</h4>${li(r.reasons)}</div>
+        <div class="ai-box"><h4>3. Step-by-Step Solutions</h4>${li(r.steps, true)}</div>
+        <div class="ai-box"><h4>4. Free or Low-Cost Solutions</h4>${li(r.cost)}</div>
+        <div class="ai-box"><h4>5. Prevention Tips</h4>${li(r.prev)}</div>`;
+      toast("Demo solution generated!", "ok");
+    };
+
+    ["btnOpenSubmit", "btnRecentSubmit", "btnCommSubmit"].forEach(id =>
+      document.getElementById(id).onclick = () => {
+        document.getElementById("sAuthor").value = currentUser ? currentUser.name : "";
+        openModal("submitModal");
+      }
+    );
+
+    document.getElementById("submitForm").onsubmit = (e) => {
+      e.preventDefault();
+      const p = {
+        id: Date.now(),
+        title: document.getElementById("sTitle").value.trim(),
+        category: document.getElementById("sCat").value,
+        cost: document.getElementById("sCost").value,
+        source: "community",
+        trending: false,
+        author: document.getElementById("sAuthor").value.trim() || currentUser?.name || "Guest Contributor",
+        date: new Date().toISOString().slice(0, 10),
+        upvotes: 0,
+        votedBy: [],
+        desc: document.getElementById("sDesc").value.trim(),
+        sol: document.getElementById("sSol").value.trim() || "Awaiting community suggestions — share your fix below!",
+        comments: []
+      };
+      problems.unshift(p); saveJSON(KEYS.problems, problems);
+      e.target.reset(); closeModal("submitModal");
+      renderCategories(); renderProblems(); toast("Problem published!", "ok");
+    };
+
+    document.getElementById("commentForm").onsubmit = (e) => {
+      e.preventDefault();
+      const p = problems.find(x => x.id === activeProbId); if (!p) return;
+      p.comments = p.comments || [];
+      p.comments.unshift({
+        author: document.getElementById("cAuthor").value.trim() || currentUser?.name || "Guest",
+        date: new Date().toISOString().slice(0, 10),
+        body: document.getElementById("cBody").value.trim()
+      });
+      saveJSON(KEYS.problems, problems);
+      document.getElementById("cBody").value = "";
+      openDetail(activeProbId); renderProblems(); toast("Comment posted!", "ok");
+    };
+
+    document.getElementById("dUpvoteBtn").onclick = () => {
+      const p = problems.find(x => x.id === activeProbId); if (!p) return;
+      const voter = currentUser ? currentUser.email : "guest_browser";
+      p.votedBy = p.votedBy || [];
+      if (p.votedBy.includes(voter)) { p.votedBy = p.votedBy.filter(v => v !== voter); p.upvotes = Math.max(0, (p.upvotes || 1) - 1); }
+      else { p.votedBy.push(voter); p.upvotes = (p.upvotes || 0) + 1; }
+      saveJSON(KEYS.problems, problems);
+      document.getElementById("dUpvotes").textContent = p.upvotes;
+      renderProblems();
+    };
+
+    document.querySelectorAll("[data-auth]").forEach(t => t.onclick = () => openAuth(t.dataset.auth));
+    document.getElementById("authForm").onsubmit = (e) => {
+      e.preventDefault();
+      const email = document.getElementById("aEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("aPass").value;
+      const name = document.getElementById("aName").value.trim();
+      if (authMode === "register") {
+        if (users.some(u => u.email === email)) return toast("Email already exists in this browser.", "err");
+        const u = { name: name || "User", email, pass };
+        users.push(u); saveJSON(KEYS.users, users);
+        currentUser = { name: u.name, email: u.email }; saveJSON(KEYS.user, currentUser);
+      } else {
+        const u = users.find(x => x.email === email && x.pass === pass);
+        if (!u) return toast("Account not found. Switch to Register first.", "err");
+        currentUser = { name: u.name, email: u.email }; saveJSON(KEYS.user, currentUser);
+      }
+      e.target.reset(); closeModal("authModal"); renderAuth(); toast(`Welcome, ${currentUser.name}!`, "ok");
+    };
+
+    document.querySelectorAll("[data-info]").forEach(b => b.onclick = () => {
+      const [t, h] = INFO[b.dataset.info];
+      document.getElementById("infoTitle").textContent = t;
+      document.getElementById("infoBody").innerHTML = h;
+      openModal("infoModal");
+    });
+
+    document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => closeModal(b.dataset.close));
+    document.querySelectorAll(".backdrop").forEach(b => b.onclick = (e) => { if (e.target === b) closeModal(b.id); });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") document.querySelectorAll(".backdrop:not(.hidden)").forEach(m => closeModal(m.id));
+    });
+
+    // Init
+    renderAuth(); renderTip(); renderCategories(); renderProblems(); renderStudent(); renderEmergency();
+  </script>
+</body>
+</html>
